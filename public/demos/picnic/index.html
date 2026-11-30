@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14213d">
+<title>Picnic · Pedidos (ejemplo)</title>
+<meta name="description" content="Ejemplo de catálogo de pedidos por WhatsApp para Picnic, kiosco 24 horas de Junín.">
+<style>
+:root{--azul:#14213d;--azul2:#1f335c;--am:#ffb703;--am2:#fb8500;--fondo:#f6f4ee;--carta:#fff;--tinta:#1b1f2a;--gris:#6b7180;--linea:#e6e2d6;--ok:#1f8a4c;--rojo:#c1272d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--fondo);color:var(--tinta);font-size:16px;line-height:1.35;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+.muestra{background:var(--am);color:#3a2a00;font-size:13px;font-weight:600;text-align:center;padding:7px 14px}
+.top{background:var(--azul);color:#fff;padding:18px 16px 14px}
+.marca{display:flex;align-items:center;gap:12px;max-width:720px;margin:0 auto}
+.logo{width:52px;height:52px;border-radius:14px;background:var(--am);color:var(--azul);display:grid;place-items:center;font-weight:900;font-size:13px;letter-spacing:.5px;flex:none;transform:rotate(-4deg)}
+.marca h1{margin:0;font-size:24px;letter-spacing:1px;font-weight:900}
+.marca p{margin:2px 0 0;font-size:13.5px;color:#c9d3ea}
+.datos{max-width:720px;margin:12px auto 0;display:flex;flex-wrap:wrap;gap:6px}
+.datos span{background:var(--azul2);border-radius:999px;padding:5px 11px;font-size:12.5px;color:#e8edf8}
+.barra{position:sticky;top:0;z-index:5;background:var(--fondo);border-bottom:1px solid var(--linea);padding:10px 16px 8px}
+.barra>div{max-width:720px;margin:0 auto}
+.buscar{width:100%;border:1px solid var(--linea);background:#fff;border-radius:12px;padding:11px 14px;outline-offset:2px}
+.cats{display:flex;gap:6px;overflow-x:auto;padding:9px 0 2px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats a{flex:none;text-decoration:none;color:var(--azul);background:#fff;border:1px solid var(--linea);border-radius:999px;padding:6px 13px;font-size:14px;font-weight:600}
+main{max-width:720px;margin:0 auto;padding:4px 16px 0}
+section{scroll-margin-top:118px}
+section h2{font-size:18px;margin:22px 0 8px;color:var(--azul)}
+.prod{background:var(--carta);border:1px solid var(--linea);border-radius:14px;padding:12px 12px 12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.prod .i{flex:1;min-width:0}
+.prod .n{font-weight:650}
+.prod .d{font-size:13px;color:var(--gris);margin-top:1px}
+.prod .p{font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.agr{flex:none;border:0;background:var(--azul);color:#fff;border-radius:11px;padding:10px 15px;font-weight:700;cursor:pointer}
+.cantidad{flex:none;display:flex;align-items:center;gap:2px;background:#eef1f8;border-radius:11px}
+.cantidad button{border:0;background:none;width:40px;height:40px;font-size:21px;font-weight:700;color:var(--azul);cursor:pointer}
+.cantidad b{min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
+.vacio{text-align:center;color:var(--gris);padding:34px 10px}
+.pie{max-width:720px;margin:26px auto 0;padding:0 16px;font-size:13px;color:var(--gris);text-align:center}
+.pie a{color:var(--azul);font-weight:600}
+.carrito{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--fondo) 30%)}
+.carrito button{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:720px;margin:0 auto;border:0;border-radius:14px;background:var(--am2);color:#fff;font-weight:800;padding:16px 18px;font-size:16.5px;cursor:pointer;box-shadow:0 6px 18px rgba(20,33,61,.22)}
+.carrito button:disabled{background:#cfcabb;color:#fff;box-shadow:none;font-weight:600;font-size:15px;cursor:default}
+.hoja{position:fixed;inset:0;z-index:10;background:rgba(20,33,61,.5);display:none;align-items:flex-end;justify-content:center}
+.hoja.ab{display:flex}
+.caja{background:var(--fondo);width:100%;max-width:560px;max-height:94dvh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));position:relative}
+.caja h2{margin:0 0 12px;font-size:21px;color:var(--azul)}
+.cerrar{position:absolute;right:10px;top:10px;border:0;background:#e9e5d8;width:38px;height:38px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer}
+.linea{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--linea);font-size:15px}
+.linea span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tot{display:flex;justify-content:space-between;font-weight:900;font-size:18px;padding:10px 0 2px}
+.t{display:block;font-weight:700;font-size:14px;margin:14px 0 5px;color:var(--azul)}
+.campo{width:100%;border:1px solid var(--linea);background:#fff;border-radius:11px;padding:11px 12px}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.op label,.zonas label{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--linea);border-radius:11px;padding:10px 11px;font-size:15px;cursor:pointer}
+.zonas{display:grid;gap:6px}
+.zonas label{justify-content:space-between}
+.zonas label span{display:flex;gap:7px;align-items:center}
+input[type=radio]{accent-color:var(--azul);width:18px;height:18px;margin:0}
+.aviso{font-size:13px;color:var(--gris);margin:8px 0 0}
+details{margin-top:14px;font-size:14px}
+summary{cursor:pointer;color:var(--azul);font-weight:600}
+.vista{white-space:pre-wrap;background:#e7f6d9;border-radius:12px;padding:12px;margin-top:8px;font-size:14px}
+.falta{color:var(--rojo);font-size:14px;font-weight:600;min-height:20px;margin:12px 0 6px}
+.enviar{display:block;text-align:center;text-decoration:none;background:var(--ok);color:#fff;font-weight:800;border-radius:14px;padding:16px;font-size:17px}
+.enviar.off{background:#b9c7bd;pointer-events:none}
+@media (min-width:640px){.hoja{align-items:center}.caja{border-radius:20px}}
+</style>
+</head>
+<body>
+<div class="muestra">Ejemplo armado por Figuriz · productos y precios de muestra</div>
+<header class="top">
+  <div class="marca">
+    <div class="logo" aria-hidden="true">PICNIC</div>
+    <div><h1>PICNIC</h1><p>Kiosco 24 horas · Junín</p></div>
+  </div>
+  <div class="datos">
+    <span>Local abierto las 24 horas</span>
+    <span>Delivery: lun a jue 10 a 1:30 · vie y sáb 10 a 2</span>
+    <span>Pedí por WhatsApp</span>
+  </div>
+</header>
+<div class="barra"><div>
+  <input class="buscar" id="buscar" type="search" placeholder="Buscar: gaseosa, alfajor, hielo…" aria-label="Buscar producto">
+  <nav class="cats" id="cats" aria-label="Categorías"></nav>
+</div></div>
+
+<main id="lista"></main>
+
+<p class="pie">Este es un ejemplo: los productos y los precios son de muestra y Picnic los cambia cuando quiere desde su pantalla.<br>Hecho por <a href="https://figuriz.com" target="_blank" rel="noopener">Figuriz</a></p>
+
+<div class="carrito"><button id="ver" type="button" disabled><span id="cant">Tocá Agregar para armar tu pedido</span><span id="total"></span></button></div>
+
+<div class="hoja" id="hoja" role="dialog" aria-modal="true" aria-labelledby="tp">
+  <div class="caja">
+    <button class="cerrar" id="cerrar" type="button" aria-label="Cerrar">×</button>
+    <h2 id="tp">Tu pedido</h2>
+    <div id="lineas"></div>
+    <div class="tot"><span>Total</span><span id="tot2"></span></div>
+    <form id="form" autocomplete="on">
+      <span class="t">¿Cómo lo recibís?</span>
+      <div class="op">
+        <label><input type="radio" name="ent" value="Delivery" checked> Delivery</label>
+        <label><input type="radio" name="ent" value="Retiro en el local"> Retiro en el local</label>
+      </div>
+      <div id="zonaBox">
+        <span class="t">Zona de envío</span>
+        <div class="zonas" id="zonas"></div>
+        <label class="t" for="dir">Dirección completa</label>
+        <input class="campo" id="dir" autocomplete="street-address" placeholder="Calle, número, depto, entre calles">
+      </div>
+      <div id="sucBox" hidden>
+        <span class="t">¿Por cuál local pasás?</span>
+        <div class="zonas">
+          <label><span><input type="radio" name="suc" value="Bartolomé Mitre 249" checked> Bartolomé Mitre 249</span></label>
+          <label><span><input type="radio" name="suc" value="Benito de Miguel y Paraguay"> Benito de Miguel y Paraguay</span></label>
+        </div>
+      </div>
+      <label class="t" for="nom">Nombre y apellido</label>
+      <input class="campo" id="nom" autocomplete="name">
+      <label class="t" for="tel">Teléfono</label>
+      <input class="campo" id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="236 …">
+      <span class="t">Forma de pago</span>
+      <div class="op">
+        <label><input type="radio" name="pago" value="Efectivo" checked> Efectivo</label>
+        <label><input type="radio" name="pago" value="Transferencia"> Transferencia</label>
+      </div>
+      <label class="t" for="nota">Aclaraciones (opcional)</label>
+      <textarea class="campo" id="nota" rows="2" placeholder="Ej.: pago con $20.000, tocar timbre"></textarea>
+    </form>
+    <details><summary>Ver cómo le llega el mensaje a Picnic</summary><div class="vista" id="vista"></div></details>
+    <p class="falta" id="falta"></p>
+    <a class="enviar" id="enviar" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+    <p class="aviso">Se abre WhatsApp con el pedido ya escrito. Como es un ejemplo, el mensaje sale marcado como prueba.</p>
+  </div>
+</div>
+
+<script>
+// Ejemplo para Picnic (Junín). Productos y precios de muestra: se reemplazan por los reales.
+const WA='5492364361854';
+const ZONAS=[['Envío general',5000],['Ruta',5500],['Quintas',6000]];
+const DATA=[
+ ['Bebidas',[
+  ['Gaseosa cola 500 ml','Botella',2200],
+  ['Gaseosa cola 1,5 L','Botella',4500],
+  ['Gaseosa lima limón 1,5 L','Botella',4300],
+  ['Agua mineral 500 ml','Con o sin gas',1300],
+  ['Agua saborizada 1,5 L','Pomelo, naranja o manzana',2900],
+  ['Bebida isotónica 500 ml','',2600],
+  ['Energizante lata 473 ml','',3200],
+  ['Jugo en caja 1 L','Naranja o multifruta',2400]]],
+ ['Para comer al paso',[
+  ['Sándwich de milanesa','Completo, con lechuga y tomate',7500],
+  ['Hamburguesa completa','Con jamón, queso y huevo',6800],
+  ['Pancho','Con papas pay',2800],
+  ['Tostado de jamón y queso','',4200],
+  ['Empanadas x 3','Carne o jamón y queso',4500],
+  ['Porción de pizza','Muzzarella',2500]]],
+ ['Café y desayuno',[
+  ['Café para llevar','Vaso grande',2200],
+  ['Café con leche + 2 medialunas','',3900],
+  ['Medialunas x 6','',3600],
+  ['Agua caliente para el termo','',600]]],
+ ['Golosinas',[
+  ['Alfajor triple','Chocolate o blanco',1600],
+  ['Alfajor simple','',900],
+  ['Chocolate en barra 100 g','',3400],
+  ['Caramelos masticables','Bolsa',1500],
+  ['Chicles','Paquete',900],
+  ['Turrón de maní','',500]]],
+ ['Snacks',[
+  ['Papas fritas 150 g','',3800],
+  ['Palitos salados 120 g','',2300],
+  ['Maní salado 120 g','',2100],
+  ['Galletitas dulces','Paquete',1900]]],
+ ['Almacén y varios',[
+  ['Hielo en bolsa 2 kg','',2800],
+  ['Yerba mate 500 g','',3500],
+  ['Azúcar 1 kg','',1700],
+  ['Carbón 3 kg','',4800],
+  ['Encendedor','',1200],
+  ['Pilas AA x 2','',2600]]]
+];
+const $=(id)=>document.getElementById(id);
+const peso=(n)=>'$'+Math.round(n).toLocaleString('es-AR');
+const esc=(s)=>String(s).replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=(s)=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-');
+const sinAc=(s)=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const items={};DATA.forEach(([cat,ps])=>ps.forEach(([n,d,p])=>{items[slug(n)]={n,d,p,cat}}));
+let cant={},filtro='';
+try{const g=JSON.parse(localStorage.getItem('picnic-pedido')||'{}');for(const k in g)if(items[k]&&g[k]>0)cant[k]=g[k]}catch(e){}
+const guardar=()=>{try{localStorage.setItem('picnic-pedido',JSON.stringify(cant))}catch(e){}};
+
+$('cats').innerHTML=DATA.map(([c])=>`<a href="#${slug(c)}">${esc(c)}</a>`).join('');
+$('zonas').innerHTML=ZONAS.map(([z,p],i)=>`<label><span><input type="radio" name="zona" value="${i}"${i?'':' checked'}> ${esc(z)}</span><b>${peso(p)}</b></label>`).join('');
+
+function boton(k){const q=cant[k]||0;
+  return q?`<div class="cantidad"><button type="button" data-k="${k}" data-d="-1" aria-label="Quitar uno">−</button><b>${q}</b><button type="button" data-k="${k}" data-d="1" aria-label="Sumar uno">+</button></div>`
+          :`<button class="agr" type="button" data-k="${k}" data-d="1">Agregar</button>`}
+function render(){
+  const f=sinAc(filtro.trim());let html='';
+  DATA.forEach(([cat,ps])=>{
+    const vis=ps.filter(([n,d])=>!f||sinAc(n+' '+d+' '+cat).includes(f));
+    if(!vis.length)return;
+    html+=`<section id="${slug(cat)}"><h2>${esc(cat)}</h2>`+vis.map(([n,d,p])=>{const k=slug(n);
+      return `<div class="prod"><div class="i"><div class="n">${esc(n)}</div>${d?`<div class="d">${esc(d)}</div>`:''}<div class="p">${peso(p)}</div></div><div data-b="${k}">${boton(k)}</div></div>`}).join('')+'</section>';
+  });
+  $('lista').innerHTML=html||`<div class="vacio">No encontramos "${esc(filtro)}". Probá con otra palabra.</div>`;
+}
+function lineas(){return Object.entries(cant).filter(([k,q])=>q>0&&items[k]).map(([k,q])=>({k,q,it:items[k],sub:items[k].p*q}))}
+function val(name){const r=document.querySelector(`input[name=${name}]:checked`);return r?r.value:''}
+function resumen(){
+  const ls=lineas(),n=ls.reduce((a,l)=>a+l.q,0),sub=ls.reduce((a,l)=>a+l.sub,0);
+  $('ver').disabled=!n;
+  $('cant').textContent=n?`Ver pedido (${n} ${n===1?'producto':'productos'})`:'Tocá Agregar para armar tu pedido';
+  $('total').textContent=n?peso(sub):'';
+  if(!n)$('hoja').classList.remove('ab');
+  armar();
+}
+function armar(){
+  const ls=lineas(),sub=ls.reduce((a,l)=>a+l.sub,0);
+  const del=val('ent')==='Delivery',z=ZONAS[+val('zona')||0],envio=del?z[1]:0,total=sub+envio;
+  $('zonaBox').hidden=!del;$('sucBox').hidden=del;
+  $('lineas').innerHTML=ls.map(l=>`<div class="linea"><span>${l.q} × ${esc(l.it.n)}</span><span>${peso(l.sub)}</span></div>`).join('')
+    +(del?`<div class="linea"><span>Envío (${esc(z[0])})</span><span>${peso(envio)}</span></div>`:'');
+  $('tot2').textContent=peso(total);
+  const nom=$('nom').value.trim(),dir=$('dir').value.trim(),tel=$('tel').value.trim(),nota=$('nota').value.trim();
+  let t='*PEDIDO DE PRUEBA* (ejemplo del catálogo)\n\n*Pedido para Picnic*\n';
+  t+=ls.map(l=>`• ${l.q} × ${l.it.n}: ${peso(l.sub)}`).join('\n');
+  if(del)t+=`\n• Envío (${z[0]}): ${peso(envio)}`;
+  t+=`\n*Total: ${peso(total)}*\n\n`;
+  t+=`Nombre y apellido: ${nom||'…'}\n`;
+  t+=del?`Entrega: delivery\nDirección: ${dir||'…'}\n`:`Entrega: retiro en ${val('suc')}\n`;
+  t+=`Teléfono: ${tel||'…'}\nPago: ${val('pago')}`;
+  if(nota)t+=`\nAclaraciones: ${nota}`;
+  $('vista').textContent=t;
+  const falta=!ls.length?'Agregá algún producto.':!nom?'Falta tu nombre y apellido.':del&&!dir?'Falta la dirección.':!tel?'Falta tu teléfono.':'';
+  $('falta').textContent=falta;
+  const a=$('enviar');a.classList.toggle('off',!!falta);a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+}
+$('lista').addEventListener('click',(e)=>{const b=e.target.closest('button[data-k]');if(!b)return;
+  const k=b.dataset.k;cant[k]=Math.max(0,(cant[k]||0)+(+b.dataset.d));if(!cant[k])delete cant[k];
+  guardar();document.querySelector(`[data-b="${k}"]`).innerHTML=boton(k);resumen();});
+$('buscar').addEventListener('input',(e)=>{filtro=e.target.value;render();});
+$('ver').addEventListener('click',()=>{$('hoja').classList.add('ab');armar();});
+$('cerrar').addEventListener('click',()=>$('hoja').classList.remove('ab'));
+$('hoja').addEventListener('click',(e)=>{if(e.target===$('hoja'))$('hoja').classList.remove('ab');});
+document.addEventListener('keydown',(e)=>{if(e.key==='Escape')$('hoja').classList.remove('ab');});
+$('form').addEventListener('input',armar);
+$('form').addEventListener('change',armar);
+$('form').addEventListener('submit',(e)=>e.preventDefault());
+render();resumen();
+</script>
+</body>
+</html>
