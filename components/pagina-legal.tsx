@@ -18,9 +18,9 @@ export function PaginaLegal({ titulo, vigencia, children }: { titulo: string; vi
   )
 }
 
-export function Apartado({ titulo, children }: { titulo: string; children: ReactNode }) {
+export function Apartado({ titulo, id, children }: { titulo: string; id?: string; children: ReactNode }) {
   return (
-    <section>
+    <section id={id} className="scroll-mt-24">
       <h2 className="text-xl font-bold font-[family-name:var(--font-heading)] text-foreground">{titulo}</h2>
       <div className="mt-3 flex flex-col gap-3 text-muted-foreground leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-1.5 [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4 [&_strong]:text-foreground">
         {children}

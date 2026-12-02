@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { DM_Sans, Syne } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
+import { AvisoCookies } from '@/components/aviso-cookies'
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -100,6 +101,7 @@ export default function RootLayout({
     <html lang="es">
       <body className={`${dmSans.variable} ${syne.variable} font-sans antialiased`}>
         {children}
+        <AvisoCookies />
         {/* Etiqueta <script> común (no next/script) para que el JSON-LD salga en el HTML del servidor
             y lo lean también los rastreadores que no ejecutan JavaScript. */}
         <script
@@ -180,6 +182,14 @@ export default function RootLayout({
               {`
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
+                var cookiesAceptadas = false;
+                try { cookiesAceptadas = localStorage.getItem('figuriz-cookies') === 'aceptadas'; } catch (e) {}
+                gtag('consent', 'default', {
+                  analytics_storage: cookiesAceptadas ? 'granted' : 'denied',
+                  ad_storage: 'denied',
+                  ad_user_data: 'denied',
+                  ad_personalization: 'denied',
+                });
                 gtag('js', new Date());
                 gtag('config', '${process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}');
               `}
