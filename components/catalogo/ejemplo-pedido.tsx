@@ -11,37 +11,41 @@ const productos = [
 
 export function EjemploPedido() {
   return (
-    <div className="mx-auto mt-12 w-full max-w-[440px] md:mt-16">
-      <div className="relative pb-40 text-left" aria-hidden="true">
+    <div className="mx-auto w-full max-w-[340px] md:max-w-[420px]">
+      <p className="sr-only">
+        Ejemplo: el cliente elige productos en el catálogo, toca Enviar pedido y al comercio le llega un mensaje de
+        WhatsApp con el pedido completo y el total.
+      </p>
+      <div className="relative pb-[132px] text-left" aria-hidden="true">
         {/* Lo que ve el cliente */}
-        <div className="w-[84%] rounded-[1.75rem] border border-border bg-card p-2 shadow-2xl shadow-black/60">
-          <div className="overflow-hidden rounded-[1.3rem] bg-[#F6F3EC] text-[#1B1B1F]">
-            <div className="border-b border-black/10 px-4 pb-3 pt-4">
+        <div className="w-[84%] rounded-[28px] bg-[#16130F] p-2">
+          <div className="overflow-hidden rounded-[21px] bg-white text-[#16130F]">
+            <div className="border-b border-[#E6E1D6] px-4 pb-3 pt-4">
               <p className="text-base font-bold leading-tight">Tu comercio</p>
-              <p className="text-xs text-black/55">Elegí y mandá tu pedido</p>
+              <p className="text-xs text-[#6B655C]">Elegí y mandá tu pedido</p>
             </div>
             <ul>
               {productos.map((p) => (
-                <li key={p.nombre} className="flex items-center gap-3 border-b border-black/[0.07] px-4 py-2.5">
+                <li key={p.nombre} className="flex items-center gap-2.5 border-b border-[#E6E1D6] px-4 py-2.5">
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold leading-tight">{p.nombre}</p>
-                    <p className="truncate text-[11px] text-black/55">{p.detalle}</p>
+                    <p className="truncate text-[11px] text-[#6B655C]">{p.detalle}</p>
                   </div>
-                  <div className="flex items-center gap-2 text-sm font-semibold">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full border border-black/15">
-                      <Minus className="h-3 w-3" />
-                    </span>
-                    <span className={`w-3 text-center ${p.cantidad ? "" : "text-black/35"}`}>{p.cantidad}</span>
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#1B1B1F] text-white">
-                      <Plus className="h-3 w-3" />
-                    </span>
-                  </div>
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#CFC9BC]">
+                    <Minus className="h-3 w-3" />
+                  </span>
+                  <span className={`w-3 text-center text-sm font-semibold ${p.cantidad ? "" : "text-[#6B655C]"}`}>
+                    {p.cantidad}
+                  </span>
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#16130F] text-white">
+                    <Plus className="h-3 w-3" />
+                  </span>
                 </li>
               ))}
             </ul>
             <div className="p-3">
-              <div className="flex items-center justify-center gap-2 rounded-lg bg-[#1FA855] py-2.5 text-sm font-bold text-white">
-                <FaWhatsapp className="h-4 w-4" />
+              <div className="flex items-center justify-center gap-2 rounded-[9px] bg-[#1FA855] py-2.5 text-sm font-bold text-white">
+                <FaWhatsapp className="h-[18px] w-[18px]" />
                 Enviar pedido
               </div>
             </div>
@@ -49,9 +53,9 @@ export function EjemploPedido() {
         </div>
 
         {/* Lo que le llega al comercio */}
-        <div className="absolute bottom-0 right-0 w-[70%] rounded-xl rounded-tr-sm bg-[#D9FDD3] p-3.5 text-[13px] leading-snug text-[#111B21] shadow-xl shadow-black/50">
+        <div className="absolute bottom-0 right-0 w-[68%] rounded-xl rounded-tl-[4px] border border-[#B9E6B1] bg-[#D9FDD3] p-3.5 text-[13px] leading-snug text-[#111B21]">
           <p className="font-bold">Pedido de Carla</p>
-          <ul className="mt-1">
+          <ul>
             {productos
               .filter((p) => p.enPedido)
               .map((p) => (
@@ -60,12 +64,8 @@ export function EjemploPedido() {
           </ul>
           <p className="mt-1">Envío a domicilio</p>
           <p className="mt-1 font-bold">Total: $ 31.300</p>
-          <p className="mt-0.5 text-right text-[10px] text-black/45">10:42</p>
         </div>
       </div>
-      <p className="mt-4 text-center text-sm text-muted-foreground">
-        Es un ejemplo. El tuyo lo armamos con tus productos: sirve para cualquier comercio que tome pedidos.
-      </p>
     </div>
   )
 }

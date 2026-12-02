@@ -40,27 +40,30 @@ export function AvisoCookies() {
   return (
     <section
       aria-label="Aviso de cookies"
-      className="fixed bottom-4 left-4 right-[5.25rem] z-50 rounded-xl border border-border bg-card p-4 shadow-2xl shadow-black/60 md:bottom-6 md:left-6 md:right-auto md:max-w-sm md:p-5"
+      className="fixed inset-x-3 bottom-3 z-50 flex flex-col gap-3 rounded-[14px] border border-border bg-card px-[18px] py-4 shadow-lg shadow-black/10 md:inset-x-auto md:bottom-6 md:left-6 md:w-[380px]"
     >
-      <p className="text-sm leading-relaxed text-foreground/80">
-        Usamos cookies de medición para saber cuánta gente entra al sitio y qué mira. Si no las aceptás, no se guarda
-        ninguna.{" "}
-        <Link href="/privacidad#cookies" className="font-semibold text-foreground underline underline-offset-4">
+      <p className="text-[15px] leading-snug text-foreground">
+        Usamos cookies para medir las visitas.{" "}
+        <span className="hidden md:inline">Si no las aceptás, no se guarda ninguna. </span>
+        <Link
+          href="/privacidad#cookies"
+          className="font-semibold underline decoration-primary decoration-2 underline-offset-4"
+        >
           Más información
         </Link>
       </p>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="flex gap-2">
         <button
           type="button"
           onClick={() => elegir("aceptadas")}
-          className="rounded-lg bg-primary px-4 py-2 text-sm font-bold text-primary-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          className="min-h-11 rounded-[10px] border border-foreground bg-foreground px-[18px] text-[15px] font-bold text-background transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           Aceptar
         </button>
         <button
           type="button"
           onClick={() => elegir("rechazadas")}
-          className="rounded-lg border border-border px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-foreground/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          className="min-h-11 rounded-[10px] border border-border bg-card px-[18px] text-[15px] font-bold text-foreground transition-colors hover:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           Rechazar
         </button>

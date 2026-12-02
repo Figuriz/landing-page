@@ -1,47 +1,41 @@
 import { Check } from "lucide-react"
 import { BotonWhatsapp } from "./boton-whatsapp"
+import { Etiqueta } from "./etiqueta"
+import { Seccion } from "./seccion"
 
 const incluye = [
-  "Tu catálogo en un enlace propio, armado por nosotros con tu lista de precios",
-  "Una pantalla con clave para que cambies productos y precios cuando quieras",
+  "Tu catálogo en un enlace propio, armado por nosotros",
+  "Una pantalla con clave para cambiar productos y precios",
   "Pedidos que llegan completos al WhatsApp del negocio",
-  "Retiro en el local o envío a domicilio, según cómo trabajes",
-  "Ajustes a tu forma de vender: no es un enlatado igual para todos",
+  "Retiro en el local o envío a domicilio",
+  "Adaptado a cómo vendés: por kilo, por unidad o por docena",
 ]
 
 export function QueIncluye() {
   return (
-    <section id="precio" className="scroll-mt-16 bg-muted/50 py-20 md:py-32">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:px-8">
-        <div>
-          <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold text-foreground md:text-4xl lg:text-5xl">
-            Qué <span className="text-primary">incluye</span>
-          </h2>
-          <ul className="mt-8 space-y-4">
-            {incluye.map((item) => (
-              <li key={item} className="flex gap-3 leading-relaxed text-foreground/85">
-                <Check className="mt-1 h-5 w-5 flex-none text-primary" aria-hidden="true" />
-                {item}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 max-w-xl leading-relaxed text-muted-foreground">
-            Si ya tenés un sistema de ventas, lo seguís usando. El catálogo se ocupa solo de los pedidos.
+    <Seccion id="precio" titulo="Qué incluye" fondo="gris">
+      <div className="grid items-center gap-[26px] md:grid-cols-2 md:gap-12">
+        <ul className="flex flex-col gap-3.5">
+          {incluye.map((item) => (
+            <li key={item} className="flex gap-3 text-[1.0625rem] leading-snug text-foreground">
+              <Check className="mt-0.5 h-[22px] w-[22px] flex-none text-primary" strokeWidth={3} aria-hidden="true" />
+              {item}
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-col items-start gap-3.5 rounded-xl border border-border bg-card p-[26px]">
+          <Etiqueta>Primer mes gratis</Etiqueta>
+          <p className="text-[1.625rem] font-bold leading-[1.18] text-foreground">
+            Lo usás un mes con tus clientes y ves si te sirve
           </p>
-        </div>
-
-        <div className="rounded-xl bg-primary p-7 text-primary-foreground shadow-lg shadow-primary/20 md:p-9">
-          <p className="font-[family-name:var(--font-heading)] text-3xl font-extrabold leading-tight md:text-4xl">
-            El primer mes es gratis
+          <p className="leading-relaxed text-muted-foreground">
+            Después es una mensualidad fija, sin costo de armado. El valor te lo pasamos por WhatsApp.
           </p>
-          <p className="mt-4 leading-relaxed text-white/85">
-            Lo usás un mes con tus clientes y ves si te sirve. Después es una mensualidad fija, sin costo de armado. El valor te lo pasamos por WhatsApp.
-          </p>
-          <BotonWhatsapp origen="precio" variante="blanco" className="mt-7 w-full sm:w-auto">
-            Pedí tu catálogo
+          <BotonWhatsapp origen="precio" variante="enlace" mensaje="precio">
+            Preguntar el precio por WhatsApp
           </BotonWhatsapp>
         </div>
       </div>
-    </section>
+    </Seccion>
   )
 }

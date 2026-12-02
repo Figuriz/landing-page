@@ -6,7 +6,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
-import { useScrollAnimation } from "@/hooks/use-scroll-animation"
+import { Seccion } from "@/components/catalogo/seccion"
 
 const faqs = [
   {
@@ -55,44 +55,25 @@ const faqSchema = {
 }
 
 export function FAQ() {
-  const headerAnimation = useScrollAnimation({ animation: "fade-in-up" })
-  const contentAnimation = useScrollAnimation({ animation: "fade-in-up", delay: 150 })
-
   return (
-    <section id="faq" className="py-20 md:py-32 bg-background">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div ref={headerAnimation.ref} className={`text-center mb-12 ${headerAnimation.className}`}>
-          <h2 className="text-3xl md:text-4xl font-bold font-[family-name:var(--font-heading)] text-foreground">
-            Preguntas <span className="text-primary">frecuentes</span>
-          </h2>
-          <p className="mt-4 text-muted-foreground leading-relaxed">
-            Lo que nos preguntan los comercios antes de arrancar.
-          </p>
-        </div>
-
-        <div ref={contentAnimation.ref} className={contentAnimation.className}>
-          <Accordion type="single" collapsible className="space-y-3">
-            {faqs.map((faq, index) => (
-              <AccordionItem
-                key={index}
-                value={`item-${index}`}
-                className="border border-border rounded-xl px-6 bg-muted/20 hover:bg-muted/40 transition-colors data-[state=open]:bg-muted/40"
-              >
-                <AccordionTrigger className="text-left font-semibold font-[family-name:var(--font-heading)] text-foreground hover:no-underline py-5">
-                  {faq.question}
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground leading-relaxed pb-5">
-                  {faq.answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-      </div>
-    </section>
+    <Seccion id="faq" titulo="Preguntas frecuentes">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <Accordion type="single" collapsible defaultValue="item-0" className="flex w-full max-w-[760px] flex-col gap-2.5">
+        {faqs.map((faq, index) => (
+          <AccordionItem
+            key={index}
+            value={`item-${index}`}
+            className="rounded-xl border border-border bg-card px-5 last:border-b"
+          >
+            <AccordionTrigger className="py-[18px] text-left text-lg font-bold text-foreground hover:no-underline">
+              {faq.question}
+            </AccordionTrigger>
+            <AccordionContent className="pb-[18px] text-base leading-relaxed text-muted-foreground">
+              {faq.answer}
+            </AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </Seccion>
   )
 }

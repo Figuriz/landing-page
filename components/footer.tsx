@@ -2,11 +2,11 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { Mail, Linkedin, Instagram, ArrowUpRight } from "lucide-react"
+import { Mail, Instagram, ArrowUpRight } from "lucide-react"
 
 const navLinks = [
   { label: "Cómo funciona el catálogo", href: "/#como-funciona" },
-  { label: "Punto Fruta", href: "/#punto-fruta" },
+  { label: "Clientes", href: "/#clientes" },
   { label: "Preguntas frecuentes", href: "/#faq" },
   { label: "Contacto", href: "/#contacto" },
   { label: "Términos de uso", href: "/terminos" },
@@ -140,17 +140,6 @@ export function Footer() {
                 @figuriz.web
               </a>
 
-              <a
-                href="https://linkedin.com/company/figuriz"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-3 text-sm text-foreground/55 hover:text-foreground/90 transition-colors duration-150 w-fit"
-              >
-                <div className="h-8 w-8 rounded-lg bg-foreground/[0.05] group-hover:bg-[#0A66C2]/15 border border-border/40 group-hover:border-[#0A66C2]/30 flex items-center justify-center transition-all duration-200">
-                  <Linkedin className="h-3.5 w-3.5 text-foreground/40 group-hover:text-[#0A66C2] transition-colors" />
-                </div>
-                LinkedIn
-              </a>
 
               <Link
                 href="/#contacto"

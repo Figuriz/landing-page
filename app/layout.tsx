@@ -1,6 +1,6 @@
 import React from "react"
 import type { Metadata } from 'next'
-import { DM_Sans, Syne } from 'next/font/google'
+import { DM_Sans } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
 import { AvisoCookies } from '@/components/aviso-cookies'
@@ -11,11 +11,6 @@ const dmSans = DM_Sans({
   weight: ["300", "400", "500", "600", "700"],
 })
 
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-syne",
-})
 
 const siteUrl = 'https://figuriz.com'
 const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '').replace(/\D/g, '')
@@ -99,7 +94,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body className={`${dmSans.variable} ${syne.variable} font-sans antialiased`}>
+      <body className={`${dmSans.variable} font-sans antialiased`}>
         {children}
         <AvisoCookies />
         {/* Etiqueta <script> común (no next/script) para que el JSON-LD salga en el HTML del servidor
@@ -120,7 +115,7 @@ export default function RootLayout({
                   description: 'Catálogo de pedidos por WhatsApp para comercios de toda Argentina. También Mostrador, sistemas a medida y automatizaciones.',
                   email: 'contacto@figuriz.com',
                   ...(whatsappNumber ? { telephone: `+${whatsappNumber}` } : {}),
-                  sameAs: ['https://www.instagram.com/figuriz.web/', 'https://linkedin.com/company/figuriz'],
+                  sameAs: ['https://www.instagram.com/figuriz.web/'],
                   address: {
                     '@type': 'PostalAddress',
                     addressLocality: 'Tandil',

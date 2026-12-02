@@ -14,7 +14,7 @@ export default async function Image() {
     (
       <div
         style={{
-          background: '#0C0C10',
+          background: '#FBFAF7',
           width: '100%',
           height: '100%',
           display: 'flex',
@@ -26,31 +26,6 @@ export default async function Image() {
           overflow: 'hidden',
         }}
       >
-        {/* Fondo con gradiente rojo */}
-        <div
-          style={{
-            position: 'absolute',
-            top: '-80px',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            width: '800px',
-            height: '400px',
-            background: 'radial-gradient(ellipse, rgba(193,18,31,0.25) 0%, transparent 70%)',
-            borderRadius: '50%',
-          }}
-        />
-
-        {/* Grid de fondo */}
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            backgroundImage:
-              'linear-gradient(rgba(238,234,227,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(238,234,227,0.04) 1px, transparent 1px)',
-            backgroundSize: '60px 60px',
-          }}
-        />
-
         {/* Contenido */}
         <div
           style={{
@@ -78,7 +53,7 @@ export default async function Image() {
             style={{
               width: '80px',
               height: '4px',
-              background: '#C1121F',
+              background: '#F4202A',
               borderRadius: '2px',
             }}
           />
@@ -88,8 +63,7 @@ export default async function Image() {
             style={{
               fontSize: '32px',
               fontWeight: '600',
-              color: '#EEEAE3',
-              opacity: 0.85,
+              color: '#16130F',
               maxWidth: '800px',
               lineHeight: 1.3,
             }}
@@ -101,7 +75,7 @@ export default async function Image() {
           <div
             style={{
               fontSize: '20px',
-              color: '#7878A0',
+              color: '#6B655C',
               maxWidth: '700px',
             }}
           >
