@@ -5,23 +5,23 @@ const INSTAGRAM = "https://www.instagram.com/puntofruta.neco/"
 
 export function CasoPuntoFruta() {
   return (
-    <section id="punto-fruta" className="scroll-mt-20 bg-background py-16 md:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+    <section id="punto-fruta" className="scroll-mt-16 bg-background py-20 md:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold text-foreground text-balance md:text-4xl">
-              Punto Fruta, verdulería de Necochea, ya recibe sus pedidos así
+            <h2 className="font-[family-name:var(--font-heading)] text-3xl font-bold text-foreground text-balance md:text-4xl lg:text-5xl">
+              <span className="text-primary">Punto Fruta</span> ya recibe sus pedidos así
             </h2>
-            <p className="mt-5 leading-relaxed text-foreground/70">
-              Tomaban los pedidos por WhatsApp y a cada cliente había que mandarle la lista de precios. Desde fines de
+            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+              Es una verdulería de Necochea. Tomaban los pedidos por WhatsApp y a cada cliente había que mandarle la lista de precios. Desde fines de
               noviembre de 2026 tienen su catálogo en el enlace del perfil y lo muestran en sus historias.
             </p>
 
-            <figure className="mt-8 border-l-2 border-primary pl-5">
-              <blockquote className="font-[family-name:var(--font-heading)] text-2xl font-bold leading-snug text-foreground md:text-[1.7rem]">
+            <figure className="mt-8 rounded-xl border border-border bg-card p-6 md:p-7">
+              <blockquote className="font-[family-name:var(--font-heading)] text-xl font-bold leading-snug text-foreground md:text-2xl">
                 “Está genial, re práctico. Así no te tengo que pedir la lista de precios.”
               </blockquote>
-              <figcaption className="mt-3 text-sm text-foreground/55">
+              <figcaption className="mt-3 text-sm text-muted-foreground">
                 Una clienta de Punto Fruta, por WhatsApp, después de hacer su primer pedido.
               </figcaption>
             </figure>
@@ -30,7 +30,7 @@ export function CasoPuntoFruta() {
               href={INSTAGRAM}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2.5 rounded-lg border border-border px-5 py-3 font-semibold text-foreground transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="mt-8 inline-flex items-center gap-2.5 rounded-xl border border-border/60 bg-card/40 px-5 py-3 font-semibold text-foreground transition-colors hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <Instagram className="h-5 w-5 text-primary" aria-hidden="true" />
               Mirá a @puntofruta.neco en Instagram
@@ -45,7 +45,7 @@ export function CasoPuntoFruta() {
                 width={720}
                 height={1150}
                 sizes="(min-width: 1024px) 280px, 45vw"
-                className="h-auto w-full rounded-lg"
+                className="h-auto w-full rounded-xl border border-border"
               />
               <Image
                 src="/casos/punto-fruta-historia-reservas.jpg"
@@ -53,7 +53,7 @@ export function CasoPuntoFruta() {
                 width={720}
                 height={1150}
                 sizes="(min-width: 1024px) 280px, 45vw"
-                className="h-auto w-full rounded-lg"
+                className="h-auto w-full rounded-xl border border-border"
               />
             </div>
             <Image
@@ -62,9 +62,9 @@ export function CasoPuntoFruta() {
               width={720}
               height={775}
               sizes="(min-width: 1024px) 575px, 92vw"
-              className="mt-3 h-auto w-full rounded-lg sm:mt-4"
+              className="mt-3 h-auto w-full rounded-xl border border-border sm:mt-4"
             />
-            <p className="mt-3 text-sm text-foreground/50">
+            <p className="mt-3 text-sm text-muted-foreground">
               Publicaciones de Punto Fruta en su Instagram, compartidas con su permiso.
             </p>
           </div>

@@ -67,7 +67,7 @@ export function FAQ() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div ref={headerAnimation.ref} className={`text-center mb-12 ${headerAnimation.className}`}>
           <h2 className="text-3xl md:text-4xl font-bold font-[family-name:var(--font-heading)] text-foreground">
-            Preguntas frecuentes
+            Preguntas <span className="text-primary">frecuentes</span>
           </h2>
           <p className="mt-4 text-muted-foreground leading-relaxed">
             Lo que nos preguntan los comercios antes de arrancar.
