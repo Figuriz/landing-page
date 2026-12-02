@@ -51,6 +51,8 @@ html {
   --sidebar-accent-foreground: #EEEAE3;
   --sidebar-border: #242432;
   --sidebar-ring: #C1121F;
+  --rojo-fondo: #C1121F;
+  --rojo-fondo-hover: #E11D2E;
 }
 
 .dark {
@@ -109,6 +111,21 @@ body:has(.tema-claro) {
   --border: #DDD8CE;
   --input: #DDD8CE;
   --ring: #F4202A;
+  /* Rojo para fondos con letra blanca chica (botones, etiquetas): el de marca no llega al contraste mínimo. */
+  --rojo-fondo: #DC1620;
+  --rojo-fondo-hover: #BF111A;
+}
+
+/* En el tema claro los títulos reparten parejo sus renglones y los párrafos no dejan una palabra sola al final. */
+.tema-claro :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+.tema-claro :is(p, dd, li, blockquote) {
+  text-wrap: pretty;
+}
+.tema-claro :focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
 }
 
 @theme inline {
@@ -134,6 +151,8 @@ body:has(.tema-claro) {
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-rojo-fondo: var(--rojo-fondo);
+  --color-rojo-fondo-hover: var(--rojo-fondo-hover);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);

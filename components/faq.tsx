@@ -56,19 +56,19 @@ const faqSchema = {
 
 export function FAQ() {
   return (
-    <Seccion id="faq" titulo="Preguntas frecuentes">
+    <Seccion id="faq" titulo="Preguntas frecuentes" tituloAlCostado>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <Accordion type="single" collapsible defaultValue="item-0" className="flex w-full max-w-[760px] flex-col gap-2.5">
+      <Accordion type="single" collapsible defaultValue="item-0" className="w-full border-t-[3px] border-foreground">
         {faqs.map((faq, index) => (
           <AccordionItem
             key={index}
             value={`item-${index}`}
-            className="rounded-xl border border-border bg-card px-5 last:border-b"
+            className="border-b border-border last:border-b"
           >
-            <AccordionTrigger className="py-[18px] text-left text-lg font-bold text-foreground hover:no-underline">
+            <AccordionTrigger className="rounded-none py-5 text-left text-lg font-bold text-foreground hover:no-underline [&>svg]:size-5 [&>svg]:text-foreground">
               {faq.question}
             </AccordionTrigger>
-            <AccordionContent className="pb-[18px] text-base leading-relaxed text-muted-foreground">
+            <AccordionContent className="max-w-[640px] pb-5 text-base leading-relaxed text-muted-foreground">
               {faq.answer}
             </AccordionContent>
           </AccordionItem>

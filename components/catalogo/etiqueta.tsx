@@ -4,7 +4,7 @@ import type { ReactNode } from "react"
 export function Etiqueta({ children, chica = false }: { children: ReactNode; chica?: boolean }) {
   return (
     <span
-      className={`inline-block rounded-md bg-primary font-bold text-primary-foreground ${
+      className={`inline-block rounded-md bg-rojo-fondo font-bold text-primary-foreground ${
         chica ? "px-2.5 pb-1 pt-[3px] text-sm" : "px-3 pb-[5px] pt-1 text-[15px]"
       }`}
     >

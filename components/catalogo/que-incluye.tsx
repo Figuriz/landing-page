@@ -23,7 +23,7 @@ export function QueIncluye() {
             </li>
           ))}
         </ul>
-        <div className="flex flex-col items-start gap-3.5 rounded-xl border border-border bg-card p-[26px]">
+        <div className="flex flex-col items-start gap-3.5 rounded-xl border border-border bg-card p-5 md:p-7">
           <Etiqueta>Primer mes gratis</Etiqueta>
           <p className="text-[1.625rem] font-bold leading-[1.18] text-foreground">
             Lo usás un mes con tus clientes y ves si te sirve
