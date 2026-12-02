@@ -40,14 +40,14 @@ export function AvisoCookies() {
   return (
     <section
       aria-label="Aviso de cookies"
-      className="fixed inset-x-3 bottom-3 z-50 flex flex-col gap-3 rounded-[14px] border border-border bg-card px-[18px] py-4 shadow-lg shadow-black/10 md:inset-x-auto md:bottom-6 md:left-6 md:w-[380px]"
+      className="fixed inset-x-3 bottom-3 z-50 flex flex-col gap-2.5 rounded-xl border border-border bg-card px-4 py-3 shadow-lg md:gap-3 md:px-[18px] md:py-4 shadow-black/10 md:inset-x-auto md:bottom-6 md:left-6 md:w-[380px]"
     >
-      <p className="text-[15px] leading-snug text-foreground">
+      <p className="text-sm leading-snug text-foreground md:text-[15px]">
         Usamos cookies para medir las visitas.{" "}
         <span className="hidden md:inline">Si no las aceptás, no se guarda ninguna. </span>
         <Link
           href="/privacidad#cookies"
-          className="font-semibold underline decoration-primary decoration-2 underline-offset-4"
+          className="whitespace-nowrap font-semibold underline decoration-primary decoration-2 underline-offset-4"
         >
           Más información
         </Link>

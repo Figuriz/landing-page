@@ -11,7 +11,7 @@ const productos = [
 
 export function EjemploPedido() {
   return (
-    <div className="mx-auto w-full max-w-[340px] md:max-w-[420px]">
+    <div className="mx-auto w-full max-w-[340px] md:max-w-[400px] lg:mr-0">
       <p className="sr-only">
         Ejemplo: el cliente elige productos en el catálogo, toca Enviar pedido y al comercio le llega un mensaje de
         WhatsApp con el pedido completo y el total.
@@ -22,14 +22,14 @@ export function EjemploPedido() {
           <div className="overflow-hidden rounded-[21px] bg-white text-[#16130F]">
             <div className="border-b border-[#E6E1D6] px-4 pb-3 pt-4">
               <p className="text-base font-bold leading-tight">Tu comercio</p>
-              <p className="text-xs text-[#6B655C]">Elegí y mandá tu pedido</p>
+              <p className="text-[13px] text-[#6B655C]">Elegí y mandá tu pedido</p>
             </div>
             <ul>
               {productos.map((p) => (
                 <li key={p.nombre} className="flex items-center gap-2.5 border-b border-[#E6E1D6] px-4 py-2.5">
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold leading-tight">{p.nombre}</p>
-                    <p className="truncate text-[11px] text-[#6B655C]">{p.detalle}</p>
+                    <p className="text-sm font-semibold leading-tight">{p.nombre}</p>
+                    <p className="text-[13px] leading-snug text-[#6B655C]">{p.detalle}</p>
                   </div>
                   <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#CFC9BC]">
                     <Minus className="h-3 w-3" />
@@ -44,7 +44,7 @@ export function EjemploPedido() {
               ))}
             </ul>
             <div className="p-3">
-              <div className="flex items-center justify-center gap-2 rounded-[9px] bg-[#1FA855] py-2.5 text-sm font-bold text-white">
+              <div className="flex items-center justify-center gap-2 rounded-[9px] bg-[#15803D] py-2.5 text-sm font-bold text-white">
                 <FaWhatsapp className="h-[18px] w-[18px]" />
                 Enviar pedido
               </div>

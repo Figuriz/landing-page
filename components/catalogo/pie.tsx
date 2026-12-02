@@ -18,7 +18,7 @@ const redes = [
 
 export function Pie() {
   return (
-    <footer className="bg-muted px-5 pb-9 pt-2 sm:px-6 lg:px-20">
+    <footer className="border-t border-border bg-background px-5 pb-9 pt-9 sm:px-6 lg:px-20">
       <div className="mx-auto flex max-w-[1120px] flex-col gap-6">
         <div className="flex flex-col gap-[18px] md:flex-row md:items-center md:justify-between">
           <div className="flex flex-col gap-2">
@@ -32,7 +32,7 @@ export function Pie() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 font-medium text-foreground hover:text-primary"
+                  className="inline-flex min-h-11 items-center gap-2 font-medium text-foreground hover:text-rojo-fondo"
                 >
                   <Icono className="h-5 w-5" aria-hidden="true" />
                   {texto}
@@ -56,7 +56,7 @@ export function Pie() {
               </a>
             </li>
           </ul>
-          <p>© {new Date().getFullYear()} Figuriz</p>
+          <p className="whitespace-nowrap">© {new Date().getFullYear()} Figuriz</p>
         </div>
       </div>
     </footer>

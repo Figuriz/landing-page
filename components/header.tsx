@@ -3,14 +3,14 @@ import Image from "next/image"
 import { BotonWhatsapp } from "@/components/catalogo/boton-whatsapp"
 
 const enlaces = [
-  { href: "/#como-funciona", texto: "Cómo funciona" },
   { href: "/#clientes", texto: "Clientes" },
+  { href: "/#como-funciona", texto: "Cómo funciona" },
   { href: "/#faq", texto: "Preguntas" },
 ]
 
 export function Header() {
   return (
-    <header className="fixed left-0 right-0 top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
+    <header className="fixed left-0 right-0 top-0 z-40 border-b border-border bg-background">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 sm:px-6 lg:px-20">
         <Link href="/" className="flex items-center">
           <Image
@@ -27,7 +27,7 @@ export function Header() {
             <Link
               key={e.href}
               href={e.href}
-              className="font-medium text-foreground transition-colors hover:text-primary"
+              className="font-medium text-foreground transition-colors hover:text-rojo-fondo"
             >
               {e.texto}
             </Link>

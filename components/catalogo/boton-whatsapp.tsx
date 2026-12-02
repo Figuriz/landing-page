@@ -10,11 +10,11 @@ const MENSAJES = {
 }
 
 const ESTILOS = {
-  rojo: "min-h-14 gap-2.5 rounded-xl bg-primary px-7 text-lg font-bold text-primary-foreground hover:bg-accent",
+  rojo: "min-h-14 gap-2.5 whitespace-nowrap rounded-xl bg-rojo-fondo px-4 text-base font-bold text-primary-foreground hover:bg-rojo-fondo-hover min-[400px]:px-6 min-[400px]:text-lg md:px-7",
   negro: "min-h-12 gap-2 rounded-[10px] bg-foreground px-5 text-base font-bold text-background hover:opacity-85",
-  compacto: "min-h-11 gap-2 rounded-[10px] bg-primary px-4 text-base font-bold text-primary-foreground hover:bg-accent",
+  compacto: "min-h-11 gap-2 rounded-[10px] bg-rojo-fondo px-4 text-base font-bold text-primary-foreground hover:bg-rojo-fondo-hover",
   enlace:
-    "min-h-11 gap-2 text-base font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-4 hover:text-primary",
+    "min-h-11 gap-2 text-base font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-4 hover:text-rojo-fondo",
 }
 
 type Props = {
