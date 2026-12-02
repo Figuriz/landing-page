@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function PrivacidadPage() {
   return (
-    <PaginaLegal titulo="Política de privacidad" vigencia="20 de noviembre de 2026">
+    <PaginaLegal titulo="Política de privacidad" vigencia="2 de diciembre de 2026">
       <Apartado titulo="En pocas palabras">
         <ul>
           <li>Guardamos lo que vos cargás en Mostrador para que la app funcione. Nada más.</li>
@@ -63,6 +63,22 @@ export default function PrivacidadPage() {
           <li><strong>Google Analytics:</strong> en este sitio y en las pantallas de registro e ingreso de la app, para saber cuánta gente entra. No se usa dentro de la app, donde están los datos de tu negocio.</li>
         </ul>
         <p>Fuera de eso, solo entregaríamos datos si una autoridad lo exige por ley.</p>
+      </Apartado>
+
+      <Apartado titulo="Cookies en figuriz.com" id="cookies">
+        <p>
+          En figuriz.com usamos Google Analytics para saber cuánta gente entra y qué páginas mira. Sus cookies de
+          medición se guardan en tu dispositivo solo si tocás “Aceptar” en el aviso que aparece al entrar. Si las
+          rechazás, o no elegís nada, no se guarda ninguna.
+        </p>
+        <p>
+          Tu elección queda guardada en tu navegador para no volver a preguntarte. La cambiás borrando los datos del
+          sitio desde el navegador: el aviso vuelve a aparecer.
+        </p>
+        <p>
+          El formulario de contacto usa reCAPTCHA de Google para frenar el spam, y ese servicio puede usar sus
+          propias cookies. No usamos cookies de publicidad.
+        </p>
       </Apartado>
 
       <Apartado titulo="Cuánto tiempo los guardamos">

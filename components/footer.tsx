@@ -2,13 +2,11 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { Mail, Linkedin, Instagram, ArrowUpRight } from "lucide-react"
+import { Mail, Instagram, ArrowUpRight } from "lucide-react"
 
 const navLinks = [
-  { label: "Mostrador para comercios", href: "/mostrador" },
-  { label: "Demos por rubro", href: "/demos" },
-  { label: "Automatizaciones", href: "/automatizaciones" },
-  { label: "Cómo trabajamos", href: "/#proceso" },
+  { label: "Cómo funciona el catálogo", href: "/#como-funciona" },
+  { label: "Clientes", href: "/#clientes" },
   { label: "Preguntas frecuentes", href: "/#faq" },
   { label: "Contacto", href: "/#contacto" },
   { label: "Términos de uso", href: "/terminos" },
@@ -16,11 +14,9 @@ const navLinks = [
 ]
 
 const services = [
-  "Mostrador para comercios",
-  "Sistemas a medida",
-  "Automatizaciones",
-  "Páginas web",
-  "Integraciones",
+  { label: "Mostrador: ventas, caja y fiado", href: "/mostrador" },
+  { label: "Demos de sistemas por rubro", href: "/demos" },
+  { label: "Automatizaciones", href: "/automatizaciones" },
 ]
 
 export function Footer() {
@@ -68,11 +64,10 @@ export function Footer() {
             />
           </Link>
           <p className="text-lg md:text-xl font-semibold font-[family-name:var(--font-heading)] text-foreground/80 max-w-sm leading-snug">
-            Hacemos que tu negocio{" "}
-            <span className="text-primary">trabaje solo.</span>
+            Catálogo de pedidos por WhatsApp para tu comercio.
           </p>
           <p className="mt-2.5 text-sm text-foreground/45 max-w-xs leading-relaxed">
-            Mostrador para comercios, sistemas a medida y automatizaciones para negocios de todo el país.
+            Tus clientes eligen, a vos te llega el pedido armado. Para comercios de todo el país.
           </p>
         </div>
 
@@ -102,15 +97,16 @@ export function Footer() {
           </div>
 
           {/* Column 2: What we do — hidden on mobile */}
-          <div className="hidden md:block">
+          <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary mb-5">
-              Lo que hacemos
+              También hacemos
             </p>
             <ul className="flex flex-col gap-2.5">
               {services.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-sm text-foreground/55">
-                  <span className="mt-[7px] w-1 h-1 rounded-full bg-primary/60 flex-shrink-0" />
-                  {item}
+                <li key={item.href}>
+                  <Link href={item.href} className="text-sm text-foreground/55 hover:text-foreground/90 transition-colors duration-150">
+                    {item.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -144,23 +140,12 @@ export function Footer() {
                 @figuriz.web
               </a>
 
-              <a
-                href="https://linkedin.com/company/figuriz"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-3 text-sm text-foreground/55 hover:text-foreground/90 transition-colors duration-150 w-fit"
-              >
-                <div className="h-8 w-8 rounded-lg bg-foreground/[0.05] group-hover:bg-[#0A66C2]/15 border border-border/40 group-hover:border-[#0A66C2]/30 flex items-center justify-center transition-all duration-200">
-                  <Linkedin className="h-3.5 w-3.5 text-foreground/40 group-hover:text-[#0A66C2] transition-colors" />
-                </div>
-                LinkedIn
-              </a>
 
               <Link
                 href="/#contacto"
                 className="mt-3 inline-flex items-center gap-2 px-4 py-2.5 bg-primary/10 hover:bg-primary/20 border border-primary/25 hover:border-primary/50 text-primary text-sm font-semibold rounded-lg transition-all duration-200 w-fit cursor-pointer"
               >
-                Consulta gratuita
+                Pedí tu catálogo
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
@@ -174,7 +159,7 @@ export function Footer() {
             © {new Date().getFullYear()} Figuriz. Todos los derechos reservados.
           </p>
           <div className="hidden sm:flex items-center gap-1.5 flex-wrap justify-center">
-            {["Argentina", "WhatsApp", ".NET", "Integraciones", "Webs"].map((tag) => (
+            {["Argentina", "Pedidos por WhatsApp"].map((tag) => (
               <span
                 key={tag}
                 className="text-[10px] px-2 py-0.5 bg-foreground/[0.04] text-foreground/30 rounded-full border border-border/25"

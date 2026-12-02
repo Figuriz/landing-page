@@ -89,9 +89,31 @@ html {
   --sidebar-ring: #C1121F;
 }
 
+/* Tema claro: lo activa la página que lleva la clase .tema-claro en su <main> (hoy, el inicio).
+   Va en <body> para que también lo tomen el aviso de cookies y lo que se dibuja fuera del <main>. */
+body:has(.tema-claro) {
+  --background: #FBFAF7;
+  --foreground: #16130F;
+  --card: #FFFFFF;
+  --card-foreground: #16130F;
+  --popover: #FFFFFF;
+  --popover-foreground: #16130F;
+  --primary: #F4202A;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EFECE6;
+  --secondary-foreground: #16130F;
+  --muted: #EFECE6;
+  --muted-foreground: #6B655C;
+  --accent: #D9141E;
+  --accent-foreground: #FFFFFF;
+  --border: #DDD8CE;
+  --input: #DDD8CE;
+  --ring: #F4202A;
+}
+
 @theme inline {
   --font-sans: var(--font-dm-sans), 'DM Sans', sans-serif;
-  --font-heading: var(--font-syne), 'Syne', sans-serif;
+  --font-heading: var(--font-dm-sans), 'DM Sans', sans-serif;
   --font-mono: 'Geist Mono', 'Geist Mono Fallback';
   --color-background: var(--background);
   --color-foreground: var(--foreground);

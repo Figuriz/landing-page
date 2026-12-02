@@ -1,23 +1,23 @@
 import { Header } from "@/components/header"
-import { Hero } from "@/components/hero"
-import { Services } from "@/components/services"
-import { CTA } from "@/components/cta"
-import { ProcessSteps } from "@/components/process-steps"
+import { HeroCatalogo } from "@/components/catalogo/hero-catalogo"
+import { Clientes } from "@/components/catalogo/clientes"
+import { ComoFunciona } from "@/components/catalogo/como-funciona"
+import { QueIncluye } from "@/components/catalogo/que-incluye"
 import { FAQ } from "@/components/faq"
-import { Footer } from "@/components/footer"
-import { WhatsAppButton } from "@/components/whatsapp-button"
+import { Cierre } from "@/components/catalogo/cierre"
+import { Pie } from "@/components/catalogo/pie"
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <main className="tema-claro min-h-screen">
       <Header />
-      <Hero />
-      <Services />
-      <ProcessSteps />
+      <HeroCatalogo />
+      <Clientes />
+      <ComoFunciona />
+      <QueIncluye />
       <FAQ />
-      <CTA />
-      <Footer />
-      <WhatsAppButton />
+      <Cierre />
+      <Pie />
     </main>
   )
 }
