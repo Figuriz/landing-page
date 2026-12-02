@@ -1,8 +1,9 @@
 import { Header } from "@/components/header"
-import { Hero } from "@/components/hero"
-import { Services } from "@/components/services"
+import { HeroCatalogo } from "@/components/catalogo/hero-catalogo"
+import { ComoFunciona } from "@/components/catalogo/como-funciona"
+import { CasoPuntoFruta } from "@/components/catalogo/caso-punto-fruta"
+import { QueIncluye } from "@/components/catalogo/que-incluye"
 import { CTA } from "@/components/cta"
-import { ProcessSteps } from "@/components/process-steps"
 import { FAQ } from "@/components/faq"
 import { Footer } from "@/components/footer"
 import { WhatsAppButton } from "@/components/whatsapp-button"
@@ -11,9 +12,10 @@ export default function Home() {
   return (
     <main className="min-h-screen">
       <Header />
-      <Hero />
-      <Services />
-      <ProcessSteps />
+      <HeroCatalogo />
+      <ComoFunciona />
+      <CasoPuntoFruta />
+      <QueIncluye />
       <FAQ />
       <CTA />
       <Footer />

@@ -1,9 +1,10 @@
 # Figuriz
 
-> Figuriz hace Mostrador (un sistema de ventas, caja y fiado para kioscos, almacenes y comercios, con un mes de prueba gratis), sistemas a medida por rubro y automatizaciones para negocios de toda Argentina.
+> Figuriz hace catálogos de pedidos por WhatsApp para comercios de toda Argentina: un enlace con los productos y precios del comercio, donde el cliente elige y el pedido llega armado al WhatsApp del negocio. También hace Mostrador (ventas, caja y fiado), sistemas a medida por rubro y automatizaciones.
 
 ## Qué hacemos
 
+- [Catálogo de pedidos por WhatsApp](https://figuriz.com): Figuriz arma el catálogo con la lista de precios del comercio y le da un enlace propio para poner en Instagram o pasar por WhatsApp. El cliente no instala nada: elige, toca enviar y el pedido llega completo al WhatsApp del negocio. El comercio cambia productos y precios desde el celular con su clave. Primer mes gratis; después, mensualidad fija sin costo de armado. Lo usa Punto Fruta, verdulería de Necochea (https://www.instagram.com/puntofruta.neco/).
 - [Mostrador](https://figuriz.com/mostrador): sistema para kioscos, almacenes, despensas, carnicerías, verdulerías, ferreterías, pet shops, tiendas de ropa, bazares, peluquerías y barberías. Se usa desde el celular, sin instalar nada: ventas en dos toques (solo el monto o tocando productos), caja del día separada por medio de pago (efectivo, Mercado Pago, Cuenta DNI, transferencia, tarjeta), gastos y retiros, cierre de caja, fiado con qué se llevó cada cliente y en qué fecha, recordatorio de deuda por WhatsApp y resumen del mes. El comercio se registra solo en https://mostrador.figuriz.com/Registro y lo prueba gratis un mes, sin tarjeta; después es una cuota mensual. No tiene control de stock, lector de código de barras ni factura electrónica, y necesita conexión a internet. Los datos se pueden descargar en un archivo que abre Excel.
 - Sistemas a medida: pedidos, stock, cuentas corrientes, turnos u órdenes de trabajo, pensados para usar desde el celular. Se entregan por etapas.
 - Páginas web: con fotos y reseñas reales del negocio y consultas que llegan armadas por WhatsApp. Listas en una o dos semanas.

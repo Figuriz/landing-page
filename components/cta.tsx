@@ -90,7 +90,7 @@ export function CTA() {
 
   const waPhone = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || ""
   const waHref = waPhone
-    ? `https://wa.me/${waPhone}?text=${encodeURIComponent("Hola, vi figuriz.com y quería consultar.")}`
+    ? `https://wa.me/${waPhone}?text=${encodeURIComponent("Hola, vi figuriz.com y quiero el catálogo de pedidos para mi comercio.")}`
     : ""
 
   return (
@@ -126,12 +126,11 @@ export function CTA() {
             {/* Header */}
             <div className="text-center mb-10">
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold font-[family-name:var(--font-heading)] text-white text-balance">
-                Contanos qué te hace{" "}
-                <span className="text-white/75">perder tiempo</span>
+                Pedí el catálogo para tu comercio
               </h2>
               <p className="mt-4 text-lg text-white/80 leading-relaxed">
-                Escribinos y te respondemos con una idea concreta para tu negocio.
-                La primera charla no tiene costo.
+                Escribinos, contanos qué vendés y te lo armamos con tu lista de
+                precios. El primer mes es gratis.
               </p>
               {waHref && (
                 <div className="mt-7 flex flex-col items-center gap-4">
@@ -139,6 +138,7 @@ export function CTA() {
                     href={waHref}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackEvent({ action: "whatsapp_click", category: "conversion", label: "contacto" })}
                     className="inline-flex items-center gap-2.5 rounded-xl bg-white px-7 py-4 text-base font-bold text-primary shadow-lg hover:bg-white/90 transition-colors"
                   >
                     <FaWhatsapp className="h-5 w-5" aria-hidden="true" />
@@ -197,7 +197,7 @@ export function CTA() {
                   <input
                     {...register("email")}
                     type="email"
-                    placeholder="juan@tuempresa.com"
+                    placeholder="juan@tunegocio.com"
                     autoComplete="email"
                     className="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-white/40 focus:border-transparent transition-all duration-200 text-sm"
                   />
@@ -211,12 +211,12 @@ export function CTA() {
                 {/* Message */}
                 <div className="flex flex-col gap-1.5">
                   <label className="text-sm font-semibold text-white/90">
-                    ¿Qué te gustaría resolver?
+                    ¿Qué vendés y cómo tomás los pedidos hoy?
                   </label>
                   <textarea
                     {...register("message")}
                     rows={4}
-                    placeholder="Ej: Tenemos un taller y nos escriben todo el día por WhatsApp para pedir turno o preguntar si el auto está listo..."
+                    placeholder="Ej: Tengo una dietética y tomo los pedidos por WhatsApp. Les mando la lista de precios a cada cliente..."
                     className="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-white/40 focus:border-transparent transition-all duration-200 text-sm resize-none"
                   />
                   {errors.message && (

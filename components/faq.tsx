@@ -12,27 +12,32 @@ const faqs = [
   {
     question: "¿Cuánto cuesta?",
     answer:
-      "Depende de qué necesites. Mostrador es una cuota mensual fija: el primer mes es gratis, sin tarjeta, y te registrás vos solo. Los sistemas a medida y las automatizaciones van por etapas: la primera es chica, con alcance y precio cerrados por escrito antes de empezar. En la primera charla, que no tiene costo, te decimos cuánto saldría tu caso.",
+      "El primer mes es gratis. Después es una mensualidad fija y no hay costo de armado. El valor te lo pasamos por WhatsApp apenas nos escribís.",
   },
   {
-    question: "¿Cuánto tarda?",
+    question: "¿Cuánto tarda en estar listo?",
     answer:
-      "Mostrador lo empezás a usar hoy: te registrás en un minuto. Una página web, una o dos semanas. La primera etapa de un sistema, unas pocas semanas según lo que incluya. Te damos la fecha en la propuesta.",
+      "Pocos días desde que nos pasás tu lista de precios. Te lo mostramos antes de que lo compartas con tus clientes y ajustamos lo que haga falta.",
   },
   {
-    question: "Tengo un comercio chico, ¿esto es para mí?",
+    question: "¿Mis clientes tienen que bajarse una aplicación?",
     answer:
-      "Sí. Para almacenes, kioscos, carnicerías, verdulerías, ferreterías o pet shops está Mostrador: las ventas, la caja del día y el fiado en el celular, sin instalar nada ni saber de computadoras. Lo probás gratis un mes.",
+      "No. Abren el enlace desde el celular, eligen y tocan enviar. El pedido sale por su WhatsApp, como cualquier mensaje.",
   },
   {
-    question: "¿Necesito saber de tecnología?",
+    question: "¿Quién actualiza los precios?",
     answer:
-      "No. Te entregamos algo que se usa desde el celular o la computadora, le enseñamos a tu equipo y quedamos para lo que necesiten.",
+      "Vos, desde el celular, con tu usuario y tu clave. Cambiás un precio o sacás un producto que se terminó y el catálogo queda al día en el momento.",
   },
   {
-    question: "Ya uso un sistema de gestión, ¿tengo que cambiarlo?",
+    question: "Ya uso un sistema de ventas, ¿tengo que cambiarlo?",
     answer:
-      "No necesariamente. Muchas veces conviene conectarlo con lo que falta (WhatsApp, la web, una planilla, un portal para tus clientes) en lugar de reemplazarlo. Las integraciones son nuestro fuerte.",
+      "No. El catálogo se ocupa solo de recibir los pedidos y convive con lo que ya usás para vender y facturar.",
+  },
+  {
+    question: "¿Para qué comercios sirve?",
+    answer:
+      "Para los que toman pedidos por mensaje: verdulerías, dietéticas, rotiserías, pollerías, kioscos, distribuidoras y parecidos. Si hoy mandás tu lista de precios por WhatsApp, te sirve.",
   },
 ]
 
@@ -62,10 +67,10 @@ export function FAQ() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div ref={headerAnimation.ref} className={`text-center mb-12 ${headerAnimation.className}`}>
           <h2 className="text-3xl md:text-4xl font-bold font-[family-name:var(--font-heading)] text-foreground">
-            Preguntas <span className="text-primary">frecuentes</span>
+            Preguntas frecuentes
           </h2>
           <p className="mt-4 text-muted-foreground leading-relaxed">
-            Lo que más nos preguntan antes de arrancar.
+            Lo que nos preguntan los comercios antes de arrancar.
           </p>
         </div>
 

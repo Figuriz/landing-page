@@ -22,11 +22,15 @@ const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '').replace(/
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Figuriz | Sistemas simples para comercios y negocios',
+    default: 'Figuriz | Catálogo de pedidos por WhatsApp para tu comercio',
     template: '%s | Figuriz',
   },
-  description: 'Mostrador: sistema de ventas, caja y fiado para kioscos, almacenes y comercios, gratis por un mes. También sistemas a medida por rubro y automatizaciones para negocios de todo el país.',
+  description: 'Un enlace con tus productos y precios: tus clientes eligen y el pedido te llega armado al WhatsApp del negocio. Lo usa Punto Fruta, verdulería de Necochea. Primer mes gratis.',
   keywords: [
+    'catálogo de pedidos por WhatsApp',
+    'catálogo online para comercios',
+    'pedidos por WhatsApp para verdulería',
+    'tomar pedidos por WhatsApp',
     'sistema para comercios',
     'sistema para kiosco',
     'programa para almacén',
@@ -61,13 +65,13 @@ export const metadata: Metadata = {
     locale: 'es_AR',
     url: siteUrl,
     siteName: 'Figuriz',
-    title: 'Figuriz | Sistemas simples para comercios y negocios',
-    description: 'Mostrador: sistema de ventas, caja y fiado para kioscos, almacenes y comercios, gratis por un mes. También sistemas a medida por rubro y automatizaciones para negocios de todo el país.',
+    title: 'Figuriz | Catálogo de pedidos por WhatsApp para tu comercio',
+    description: 'Un enlace con tus productos y precios: tus clientes eligen y el pedido te llega armado al WhatsApp del negocio. Lo usa Punto Fruta, verdulería de Necochea. Primer mes gratis.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Figuriz | Sistemas simples para comercios y negocios',
-    description: 'Mostrador: sistema de ventas, caja y fiado para kioscos, almacenes y comercios, gratis por un mes. También sistemas a medida por rubro y automatizaciones para negocios de todo el país.',
+    title: 'Figuriz | Catálogo de pedidos por WhatsApp para tu comercio',
+    description: 'Un enlace con tus productos y precios: tus clientes eligen y el pedido te llega armado al WhatsApp del negocio. Lo usa Punto Fruta, verdulería de Necochea. Primer mes gratis.',
   },
   icons: {
     icon: [
@@ -111,7 +115,7 @@ export default function RootLayout({
                   name: 'Figuriz',
                   url: 'https://figuriz.com',
                   logo: 'https://figuriz.com/logo-figuriz.png',
-                  description: 'Mostrador para comercios, sistemas a medida, automatizaciones y páginas web para negocios de toda Argentina.',
+                  description: 'Catálogo de pedidos por WhatsApp para comercios de toda Argentina. También Mostrador, sistemas a medida y automatizaciones.',
                   email: 'contacto@figuriz.com',
                   ...(whatsappNumber ? { telephone: `+${whatsappNumber}` } : {}),
                   sameAs: ['https://www.instagram.com/figuriz.web/', 'https://linkedin.com/company/figuriz'],
@@ -129,6 +133,13 @@ export default function RootLayout({
                   url: 'https://figuriz.com',
                   name: 'Figuriz',
                   publisher: { '@id': 'https://figuriz.com/#organization' },
+                },
+                {
+                  '@type': 'Service',
+                  name: 'Catálogo de pedidos por WhatsApp',
+                  description: 'Catálogo con los productos y precios del comercio en un enlace propio: el cliente elige y el pedido llega armado al WhatsApp del negocio.',
+                  url: 'https://figuriz.com',
+                  provider: { '@id': 'https://figuriz.com/#organization' },
                 },
                 {
                   '@type': 'Service',

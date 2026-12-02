@@ -41,25 +41,25 @@ export function Header() {
 
           <nav className="hidden md:flex items-center gap-8">
             <Link
-              href="/mostrador"
+              href="/#como-funciona"
               className="text-foreground/80 hover:text-primary transition-colors font-medium"
             >
-              Mostrador
+              Cómo funciona
             </Link>
             <Link
-              href="/demos"
+              href="/#punto-fruta"
               className="text-foreground/80 hover:text-primary transition-colors font-medium"
             >
-              Demos
+              Punto Fruta
             </Link>
             <Link
-              href="/automatizaciones"
+              href="/#faq"
               className="text-foreground/80 hover:text-primary transition-colors font-medium"
             >
-              Automatizaciones
+              Preguntas
             </Link>
             <Button asChild>
-              <Link href="/#contacto">Contactanos</Link>
+              <Link href="/#contacto">Pedí tu catálogo</Link>
             </Button>
           </nav>
 
@@ -80,29 +80,29 @@ export function Header() {
         >
           <nav className="flex flex-col gap-4 py-4 border-t border-border">
             <Link
-              href="/mostrador"
+              href="/#como-funciona"
               className="text-foreground/80 hover:text-primary transition-colors font-medium px-2 py-1"
               onClick={() => setIsMenuOpen(false)}
             >
-              Mostrador
+              Cómo funciona
             </Link>
             <Link
-              href="/demos"
+              href="/#punto-fruta"
               className="text-foreground/80 hover:text-primary transition-colors font-medium px-2 py-1"
               onClick={() => setIsMenuOpen(false)}
             >
-              Demos
+              Punto Fruta
             </Link>
             <Link
-              href="/automatizaciones"
+              href="/#faq"
               className="text-foreground/80 hover:text-primary transition-colors font-medium px-2 py-1"
               onClick={() => setIsMenuOpen(false)}
             >
-              Automatizaciones
+              Preguntas
             </Link>
             <Button asChild className="w-fit">
               <Link href="/#contacto" onClick={() => setIsMenuOpen(false)}>
-                Contactanos
+                Pedí tu catálogo
               </Link>
             </Button>
           </nav>
