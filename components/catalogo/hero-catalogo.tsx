@@ -16,8 +16,8 @@ export function HeroCatalogo() {
       <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/10 via-background to-background" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-4xl mx-auto">
-          <h1 className="text-[1.75rem] sm:text-4xl md:text-5xl lg:text-6xl font-extrabold font-[family-name:var(--font-heading)] text-foreground leading-tight text-balance animate-fade-in-up">
+        <div className="text-center max-w-5xl mx-auto">
+          <h1 className="text-[1.75rem] sm:text-4xl md:text-[2.6rem] lg:text-[3.4rem] font-extrabold font-[family-name:var(--font-heading)] text-foreground leading-tight text-balance animate-fade-in-up">
             <span className="block">Tus clientes eligen del catálogo.</span>
             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent animate-gradient">
               A vos te llega el pedido armado.
