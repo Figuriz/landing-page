@@ -1,6 +1,6 @@
 import Link from "next/link"
 import Image from "next/image"
-import { FaInstagram } from "react-icons/fa"
+import { FaFacebook, FaInstagram, FaTiktok } from "react-icons/fa"
 
 const enlaces = [
   { href: "/mostrador", texto: "Mostrador" },
@@ -10,8 +10,11 @@ const enlaces = [
   { href: "/privacidad", texto: "Privacidad" },
 ]
 
-// Facebook y TikTok se suman acá cuando estén los enlaces de las cuentas.
-const redes = [{ href: "https://www.instagram.com/figuriz.web/", texto: "Instagram", Icono: FaInstagram }]
+const redes = [
+  { href: "https://www.instagram.com/figuriz.web/", texto: "Instagram", Icono: FaInstagram },
+  { href: "https://www.facebook.com/profile.php?id=61596603686557", texto: "Facebook", Icono: FaFacebook },
+  { href: "https://www.tiktok.com/@figuriz.web", texto: "TikTok", Icono: FaTiktok },
+]
 
 export function Pie() {
   return (

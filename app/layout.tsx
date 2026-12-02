@@ -115,7 +115,11 @@ export default function RootLayout({
                   description: 'Catálogo de pedidos por WhatsApp para comercios de toda Argentina. También Mostrador, sistemas a medida y automatizaciones.',
                   email: 'contacto@figuriz.com',
                   ...(whatsappNumber ? { telephone: `+${whatsappNumber}` } : {}),
-                  sameAs: ['https://www.instagram.com/figuriz.web/'],
+                  sameAs: [
+                    'https://www.instagram.com/figuriz.web/',
+                    'https://www.facebook.com/profile.php?id=61596603686557',
+                    'https://www.tiktok.com/@figuriz.web',
+                  ],
                   address: {
                     '@type': 'PostalAddress',
                     addressLocality: 'Tandil',
