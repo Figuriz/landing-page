@@ -70,11 +70,11 @@ export const RUBROS: Rubro[] = [
     description:
       "Presupuestos con seguimiento, cuentas corrientes, agenda del camión y aumentos por proveedor. Se suma a tu sistema de facturación. Probá la demo.",
     intro:
-      "Presupuestos que no se pierden, el fiado al día y las entregas del camión ordenadas. Si ya tenés un sistema para facturar, no lo reemplazamos: sumamos lo que le falta.",
+      "Presupuestos que no se pierden, las cuentas corrientes al día y las entregas del camión ordenadas. Si ya tenés un sistema para facturar, no lo reemplazamos: sumamos lo que le falta.",
     problemas: [
       "Los presupuestos se hacen en Word o en papel, y nadie llama para ver si el cliente los aceptó.",
       "Cada lista nueva de un proveedor es una tarde actualizando precios en Excel.",
-      "El fiado está en un cuaderno y no sabés quién debe desde hace dos meses.",
+      "Las cuentas corrientes están en un cuaderno y no sabés quién debe desde hace dos meses.",
       "Las entregas se arreglan por WhatsApp y el camión sale con una hoja escrita a mano.",
     ],
     primeraEtapa: [

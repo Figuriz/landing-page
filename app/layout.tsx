@@ -32,7 +32,6 @@ export const metadata: Metadata = {
     'programa para almacén',
     'sistema de ventas y caja para negocio',
     'app para llevar control de ventas',
-    'app para fiado',
     'sistema a medida',
     'asistente de WhatsApp para negocios',
     'desarrollo de software a medida',
@@ -145,7 +144,7 @@ export default function RootLayout({
                 {
                   '@type': 'Service',
                   name: 'Mostrador',
-                  description: 'App para comercios que se usa desde el celular: fiado con detalle y fecha, cobros que aparecen solos y caja del día.',
+                  description: 'App para comercios que se usa desde el celular: ventas en dos toques, caja del día separada por medio de pago y resumen del mes.',
                   url: 'https://figuriz.com/mostrador',
                   provider: { '@id': 'https://figuriz.com/#organization' },
                 },

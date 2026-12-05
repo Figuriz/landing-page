@@ -14,7 +14,7 @@ const navLinks = [
 ]
 
 const services = [
-  { label: "Mostrador: ventas, caja y fiado", href: "/mostrador" },
+  { label: "Mostrador: ventas y caja", href: "/mostrador" },
   { label: "Demos de sistemas por rubro", href: "/demos" },
   { label: "Automatizaciones", href: "/automatizaciones" },
 ]

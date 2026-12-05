@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 const ALT = {
   vender: "Pantalla Vender de Mostrador: teclado para el monto y botones de medios de pago",
-  fiado: "Pantalla Fiado de Mostrador: lo que debe cada cliente, qué se llevó y hace cuántos días",
+  productos: "Pantalla Vender de Mostrador con productos elegidos, sus cantidades y el total",
   caja: "Pantalla Caja de Mostrador: total del día separado por medio de pago",
 }
 

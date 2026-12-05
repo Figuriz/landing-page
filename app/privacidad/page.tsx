@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function PrivacidadPage() {
   return (
-    <PaginaLegal titulo="Política de privacidad" vigencia="2 de diciembre de 2026">
+    <PaginaLegal titulo="Política de privacidad" vigencia="5 de diciembre de 2026">
       <Apartado titulo="En pocas palabras">
         <ul>
           <li>Guardamos lo que vos cargás en Mostrador para que la app funcione. Nada más.</li>
@@ -30,7 +30,7 @@ export default function PrivacidadPage() {
 
       <Apartado titulo="Qué datos guardamos">
         <p><strong>De tu cuenta:</strong> el nombre de tu negocio, el rubro, tu celular o tu mail (es tu usuario) y tu contraseña, que se guarda cifrada: no la podemos leer.</p>
-        <p><strong>Lo que cargás al usar la app:</strong> ventas, gastos y cierres de caja; los productos y sus precios; y los fiados, con el nombre que le pongas a cada cliente, lo que se llevó, lo que pagó y, si lo cargás, su celular.</p>
+        <p><strong>Lo que cargás al usar la app:</strong> ventas, gastos y cierres de caja; y los productos y sus precios.</p>
         <p><strong>Si conectás Mercado Pago:</strong> el permiso para leer los cobros que recibís, guardado cifrado. Mostrador solo lee: no puede cobrar, devolver ni mover plata de tu cuenta. Lo desconectás cuando quieras.</p>
         <p><strong>Si aceptás los avisos:</strong> el dato técnico que permite mandarte notificaciones a ese celular.</p>
         <p><strong>Datos de uso:</strong> cuándo entraste por última vez y cuánto usaste la app, para saber si te está sirviendo y darte soporte.</p>
@@ -47,7 +47,7 @@ export default function PrivacidadPage() {
 
       <Apartado titulo="Para qué los usamos">
         <ul>
-          <li>Para que la app funcione: mostrarte tus ventas, tu caja y tus fiados.</li>
+          <li>Para que la app funcione: mostrarte tus ventas y tu caja.</li>
           <li>Para avisarte cosas de tu cuenta: que se termina la prueba, que venció el mes o que pediste una contraseña nueva.</li>
           <li>Para darte soporte cuando nos escribís.</li>
           <li>Para mejorar la app, mirando el uso en general y no lo que anota cada negocio.</li>

@@ -12,7 +12,7 @@ export type Busqueda = {
   secciones: { titulo: string; texto: string }[]
   preguntas: { q: string; a: string }[]
   /** Qué captura de la app acompaña mejor. */
-  pantalla: "vender" | "fiado" | "caja"
+  pantalla: "vender" | "productos" | "caja"
 }
 
 export const BUSQUEDAS: Busqueda[] = [
@@ -20,7 +20,7 @@ export const BUSQUEDAS: Busqueda[] = [
     slug: "sistema-para-kiosco",
     titulo: "Sistema para kiosco: ventas y caja desde el celular, gratis un mes · Mostrador",
     descripcion:
-      "Mostrador es un sistema simple para kioscos: anotás cada venta en dos toques, cerrás la caja del día y llevás el fiado. Desde el celular, sin instalar nada. Gratis un mes.",
+      "Mostrador es un sistema simple para kioscos: anotás cada venta en dos toques, cerrás la caja del día y ves el resumen del mes. Desde el celular, sin instalar nada. Gratis un mes.",
     encabezado: "Sistema para kiosco, desde el celular",
     respuesta:
       "Mostrador es un sistema de ventas y caja para kioscos que se usa desde el celular. Anotás cada venta poniendo el monto y cómo te pagaron, y a la noche la caja ya está hecha. Lo probás gratis un mes, sin tarjeta; después es una cuota mensual.",
@@ -28,7 +28,7 @@ export const BUSQUEDAS: Busqueda[] = [
       {
         titulo: "Para qué le sirve a un kiosco",
         texto:
-          "Para saber cuánto entró hoy y por dónde: efectivo, Mercado Pago, Cuenta DNI, transferencia o tarjeta. Para anotar los gastos y retiros del día y ver si el cajón da. Y para llevar el fiado de los clientes de siempre, con qué se llevó cada uno y qué día.",
+          "Para saber cuánto entró hoy y por dónde: efectivo, Mercado Pago, Cuenta DNI, transferencia o tarjeta. Para anotar los gastos y retiros del día y ver si el cajón da. Y para saber, a fin de mes, cuánto entró y qué fue lo que más se vendió.",
       },
       {
         titulo: "Cómo se usa en el mostrador",
@@ -38,7 +38,7 @@ export const BUSQUEDAS: Busqueda[] = [
       {
         titulo: "Lo que no tiene",
         texto:
-          "No tiene control de stock, lector de código de barras ni factura electrónica. Si necesitás eso hoy, Mostrador puede ir al lado del sistema que uses para facturar, solo con las ventas, la caja y el fiado.",
+          "No tiene control de stock, lector de código de barras ni factura electrónica. Si necesitás eso hoy, Mostrador puede ir al lado del sistema que uses para facturar, solo con las ventas y la caja.",
       },
     ],
     preguntas: [
@@ -50,17 +50,17 @@ export const BUSQUEDAS: Busqueda[] = [
   },
   {
     slug: "programa-para-almacen",
-    titulo: "Programa para almacén: ventas, caja y fiado en el celular · Mostrador",
+    titulo: "Programa para almacén: ventas y caja en el celular · Mostrador",
     descripcion:
-      "Mostrador es un programa para almacenes y despensas: ventas en dos toques, caja del día y fiado con detalle y fecha. Desde el celular, sin instalar nada. Gratis un mes.",
-    encabezado: "Programa para almacén, con el fiado incluido",
+      "Mostrador es un programa para almacenes y despensas: ventas en dos toques, productos con su precio y caja del día. Desde el celular, sin instalar nada. Gratis un mes.",
+    encabezado: "Programa para almacén, desde el celular",
     respuesta:
-      "Mostrador es un programa para almacenes y despensas que reemplaza el cuaderno: anotás las ventas, cerrás la caja del día y llevás el fiado de cada cliente con lo que se llevó y la fecha. Funciona en el celular y se prueba gratis un mes.",
+      "Mostrador es un programa para almacenes y despensas que reemplaza el cuaderno: anotás las ventas tocando los productos o poniendo solo el monto, y cerrás la caja del día. Funciona en el celular y se prueba gratis un mes.",
     secciones: [
       {
-        titulo: "El fiado, sin sumar el cuaderno",
+        titulo: "Los productos, con su precio",
         texto:
-          "Ves cuánto te debe cada cliente y hace cuántos días. Anotás lo que deja a cuenta y se descuenta solo. Y le mandás un recordatorio por WhatsApp, desde tu teléfono, con el detalle de lo que debe.",
+          "Cargás lo que vendés con su precio, también lo que va por kilo, como el fiambre o el queso. Al vender tocás los productos y el total sale solo. Si aumenta algo, cambiás el precio una vez.",
       },
       {
         titulo: "La caja de cada día",
@@ -70,15 +70,15 @@ export const BUSQUEDAS: Busqueda[] = [
       {
         titulo: "Lo que no tiene",
         texto:
-          "No lleva stock, no lee códigos de barras y no emite factura. Está pensado para el almacén que hoy anota en un cuaderno y quiere ordenar la plata y el fiado, no para reemplazar un sistema de facturación.",
+          "No lleva stock, no lee códigos de barras y no emite factura. Está pensado para el almacén que hoy anota en un cuaderno y quiere ordenar la plata, no para reemplazar un sistema de facturación.",
       },
     ],
     preguntas: [
       { q: "¿Es un programa para almacén gratis?", a: "El primer mes es gratis y no pedimos tarjeta. Después es una cuota mensual fija." },
-      { q: "¿Tengo que pasar todo el cuaderno?", a: "No hace falta de entrada. Empezás anotando las ventas y vas pasando lo que te deben cliente por cliente, con la fecha que tenía en el cuaderno." },
+      { q: "¿Tengo que cargar todos los productos?", a: "No hace falta. Podés vender poniendo solo el monto y cómo te pagaron, y sumar los productos de a poco." },
       { q: "¿Anda en la computadora?", a: "Sí, también, pero está pensado para el celular. No se instala: se abre desde el navegador." },
     ],
-    pantalla: "fiado",
+    pantalla: "productos",
   },
   {
     slug: "como-llevar-la-caja-diaria",

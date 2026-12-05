@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { ShoppingBasket, NotebookPen, CalendarRange, Wallet } from "lucide-react"
+import { ShoppingBasket, Tag, CalendarRange, Wallet } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { WhatsAppButton } from "@/components/whatsapp-button"
@@ -16,13 +16,13 @@ const PANTALLAS = [
     src: "/mostrador/vender.webp",
     titulo: "Vender",
     texto: "Ponés el monto, tocás cómo te pagaron y listo.",
-    alt: "Pantalla Vender de Mostrador: teclado para poner el monto y botones de efectivo, Mercado Pago, transferencia, tarjeta y fiado",
+    alt: "Pantalla Vender de Mostrador: teclado para poner el monto y botones de efectivo, Mercado Pago, Cuenta DNI, transferencia y tarjeta",
   },
   {
-    src: "/mostrador/fiado.webp",
-    titulo: "Fiado",
-    texto: "Quién te debe, qué se llevó y hace cuántos días.",
-    alt: "Pantalla Fiado de Mostrador: lista de clientes con lo que debe cada uno, el detalle de lo que se llevó y botones para anotar un pago o mandar un recordatorio",
+    src: "/mostrador/productos.webp",
+    titulo: "Productos",
+    texto: "Tocás lo que se lleva y el total se arma solo.",
+    alt: "Pantalla Vender de Mostrador con productos: yerba, leche y huevos elegidos con sus cantidades, el total y los botones para elegir cómo pagó",
   },
   {
     src: "/mostrador/caja.webp",
@@ -33,9 +33,9 @@ const PANTALLAS = [
 ]
 // A dónde va "Probalo gratis": el registro de la app. El "de" queda guardado en el comercio para saber desde dónde llegó.
 const URL_REGISTRO = "https://mostrador.figuriz.com/Registro?de=web-mostrador"
-const TITULO = "Sistema para kiosco y almacén: ventas, caja y fiado · Mostrador"
+const TITULO = "Sistema para kiosco y almacén: ventas y caja del día · Mostrador"
 const DESCRIPCION =
-  "Mostrador es un sistema de ventas, caja diaria y fiado para kioscos, almacenes y comercios chicos. Se usa desde el celular, sin instalar nada. Sin tope de ventas. Probalo gratis un mes, sin tarjeta."
+  "Mostrador es un sistema de ventas y caja diaria para kioscos, almacenes y comercios chicos. Se usa desde el celular, sin instalar nada. Sin tope de ventas. Probalo gratis un mes, sin tarjeta."
 
 export const metadata: Metadata = {
   title: { absolute: TITULO },
@@ -51,11 +51,11 @@ export const metadata: Metadata = {
 
 const FUNCIONES = [
   {
-    icon: NotebookPen,
-    titulo: "Fiado",
-    frase: "Tu cuaderno, pero en el celular.",
+    icon: Tag,
+    titulo: "Productos y precios",
+    frase: "Cargás el precio una vez.",
     texto:
-      "Quién te debe, qué se llevó y qué día. Anotás lo que deja a cuenta, ves quién pasó los 30 días y le mandás el recordatorio por WhatsApp con el detalle.",
+      "Tus productos con su precio, también los que van por kilo. Al vender los tocás y el total sale solo. Si aumenta algo, cambiás el precio y listo.",
   },
   {
     icon: Wallet,
@@ -69,7 +69,7 @@ const FUNCIONES = [
     titulo: "Vender",
     frase: "Dos toques y listo.",
     texto:
-      "Ponés solo el monto, o tocás los productos. Elegís cómo te pagan y queda anotado. Si es fiado, se suma solo a la cuenta del cliente con lo que se llevó.",
+      "Ponés solo el monto, o tocás los productos. Elegís cómo te pagan y queda anotado.",
   },
   {
     icon: CalendarRange,
@@ -103,7 +103,7 @@ const PASOS = [
   },
   {
     titulo: "Empezás a anotar",
-    texto: "La primera venta la hacés poniendo solo el monto. Lo que ya te deben lo pasás del cuaderno con su fecha, cliente por cliente, cuando tengas un rato.",
+    texto: "La primera venta la hacés poniendo solo el monto. Los productos con su precio los cargás cuando tengas un rato, de a poco.",
   },
   {
     titulo: "Lo usás un mes gratis",
@@ -134,7 +134,7 @@ const FAQ = [
   },
   {
     q: "¿Tiene control de stock, código de barras o factura?",
-    a: "Por ahora no. Mostrador lleva las ventas, la caja y el fiado. Si necesitás controlar stock o facturar desde el mismo sistema, te conviene uno más grande. Si ya tenés con qué facturar, Mostrador puede ir al lado.",
+    a: "Por ahora no. Mostrador lleva las ventas y la caja. Si necesitás controlar stock o facturar desde el mismo sistema, te conviene uno más grande. Si ya tenés con qué facturar, Mostrador puede ir al lado.",
   },
   {
     q: "¿Funciona sin internet?",
@@ -142,7 +142,7 @@ const FAQ = [
   },
   {
     q: "¿Qué pasa con mis datos?",
-    a: "Son tuyos. Cada negocio ve solo lo suyo, y podés descargar tus clientes, ventas y fiados cuando quieras, en un archivo que se abre con Excel.",
+    a: "Son tuyos. Cada negocio ve solo lo suyo, y podés descargar tus ventas cuando quieras, en un archivo que se abre con Excel.",
   },
   {
     q: "¿Para qué comercios es?",
@@ -200,7 +200,7 @@ export default function MostradorPage() {
           <div className="max-w-2xl">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary mb-5">Mostrador · sistema para kioscos, almacenes y comercios</p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-[family-name:var(--font-heading)] text-foreground leading-tight text-balance">
-              Las ventas, la caja y el fiado de tu negocio, <span className="text-primary">en el celular.</span>
+              Las ventas y la caja de tu negocio, <span className="text-primary">en el celular.</span>
             </h1>
             <p className="mt-6 text-base md:text-lg text-muted-foreground leading-relaxed">
               Mostrador es un sistema simple para kioscos, almacenes y comercios chicos. Anotás cada venta en dos

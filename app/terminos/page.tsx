@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 
 export default function TerminosPage() {
   return (
-    <PaginaLegal titulo="Términos de uso de Mostrador" vigencia="20 de noviembre de 2026">
+    <PaginaLegal titulo="Términos de uso de Mostrador" vigencia="5 de diciembre de 2026">
       <Apartado titulo="Qué es Mostrador">
         <p>
-          Mostrador es una aplicación de Figuriz para que un comercio lleve sus ventas, su caja y sus fiados desde el
+          Mostrador es una aplicación de Figuriz para que un comercio lleve sus ventas y su caja desde el
           celular. Al registrarte aceptás estos términos y la <Link href="/privacidad">política de privacidad</Link>.
         </p>
       </Apartado>
