@@ -4,6 +4,7 @@ import { DM_Sans } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
 import { AvisoCookies } from '@/components/aviso-cookies'
+import { Medicion } from '@/components/medicion'
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -90,6 +91,7 @@ export default function RootLayout({
       <body className={`${dmSans.variable} font-sans antialiased`}>
         {children}
         <AvisoCookies />
+        <Medicion />
         {/* Etiqueta <script> común (no next/script) para que el JSON-LD salga en el HTML del servidor
             y lo lean también los rastreadores que no ejecutan JavaScript. */}
         <script

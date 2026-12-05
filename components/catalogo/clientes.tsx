@@ -44,6 +44,7 @@ function PuntoFruta() {
         </div>
         <a
           href="https://www.instagram.com/puntofruta.neco/"
+          data-medir-cliente="punto-fruta"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-border bg-white px-4 text-[15px] font-semibold text-foreground transition-colors hover:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
