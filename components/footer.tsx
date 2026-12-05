@@ -14,9 +14,7 @@ const navLinks = [
 ]
 
 const services = [
-  { label: "Mostrador: ventas, caja y fiado", href: "/mostrador" },
-  { label: "Demos de sistemas por rubro", href: "/demos" },
-  { label: "Automatizaciones", href: "/automatizaciones" },
+  { label: "Catálogo de pedidos por WhatsApp", href: "/" },
 ]
 
 export function Footer() {

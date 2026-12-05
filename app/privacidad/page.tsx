@@ -4,63 +4,58 @@ import { PaginaLegal, Apartado } from "@/components/pagina-legal"
 
 export const metadata: Metadata = {
   title: "Política de privacidad",
-  description: "Qué datos guarda Mostrador, para qué los usa, dónde están y cómo pedir que se borren.",
+  description: "Qué datos guarda el catálogo de pedidos de Figuriz, para qué los usa, dónde están y cómo pedir que se borren.",
   alternates: { canonical: "https://figuriz.com/privacidad" },
   robots: { index: true, follow: true },
 }
 
 export default function PrivacidadPage() {
   return (
-    <PaginaLegal titulo="Política de privacidad" vigencia="2 de diciembre de 2026">
+    <PaginaLegal titulo="Política de privacidad" vigencia="5 de diciembre de 2026">
       <Apartado titulo="En pocas palabras">
         <ul>
-          <li>Guardamos lo que vos cargás en Mostrador para que la app funcione. Nada más.</li>
-          <li>Los datos de tu negocio son tuyos: los podés descargar cuando quieras y pedir que se borren.</li>
-          <li>No vendemos ni compartimos tus datos, ni los de tus clientes, con nadie.</li>
-          <li>Cada negocio ve solo lo suyo.</li>
+          <li>Guardamos lo que hace falta para que tu catálogo funcione: tus productos, precios y fotos. Nada más.</li>
+          <li>No guardamos los pedidos ni los datos de tus clientes: el pedido viaja por WhatsApp, de su celular al tuyo.</li>
+          <li>No vendemos ni compartimos tus datos con nadie.</li>
+          <li>Cada comercio ve y cambia solo lo suyo.</li>
         </ul>
       </Apartado>
 
       <Apartado titulo="Quién es responsable">
         <p>
-          Mostrador es un producto de Figuriz (figuriz.com), de Argentina. Para cualquier consulta sobre tus datos
-          escribí a <a href="mailto:contacto@figuriz.com">contacto@figuriz.com</a>.
+          Figuriz (figuriz.com), de Argentina. Para cualquier consulta sobre tus datos escribí a{" "}
+          <a href="mailto:contacto@figuriz.com">contacto@figuriz.com</a>.
         </p>
       </Apartado>
 
       <Apartado titulo="Qué datos guardamos">
-        <p><strong>De tu cuenta:</strong> el nombre de tu negocio, el rubro, tu celular o tu mail (es tu usuario) y tu contraseña, que se guarda cifrada: no la podemos leer.</p>
-        <p><strong>Lo que cargás al usar la app:</strong> ventas, gastos y cierres de caja; los productos y sus precios; y los fiados, con el nombre que le pongas a cada cliente, lo que se llevó, lo que pagó y, si lo cargás, su celular.</p>
-        <p><strong>Si conectás Mercado Pago:</strong> el permiso para leer los cobros que recibís, guardado cifrado. Mostrador solo lee: no puede cobrar, devolver ni mover plata de tu cuenta. Lo desconectás cuando quieras.</p>
-        <p><strong>Si aceptás los avisos:</strong> el dato técnico que permite mandarte notificaciones a ese celular.</p>
-        <p><strong>Datos de uso:</strong> cuándo entraste por última vez y cuánto usaste la app, para saber si te está sirviendo y darte soporte.</p>
-        <p>No guardamos datos de tarjetas. Si te suscribís, el pago lo hacés en Mercado Pago y a nosotros solo nos llega si se cobró.</p>
+        <p><strong>De tu cuenta:</strong> el nombre de tu negocio, tu celular o tu mail (es tu usuario) y tu clave, que se guarda cifrada: no la podemos leer.</p>
+        <p><strong>Lo que muestra tu catálogo:</strong> tus productos, precios, categorías, fotos y logo; el WhatsApp del negocio, la dirección, los horarios y cómo hacés los envíos o retiros.</p>
+        <p><strong>Datos de uso:</strong> cuántas veces por día se abre tu catálogo y cuántos pedidos se arman, sin saber quién los hizo ni qué pidió. Nos sirve para mostrarte cómo te va y darte soporte.</p>
       </Apartado>
 
       <Apartado titulo="Los datos de tus clientes">
         <p>
-          Los nombres y lo que te debe cada cliente los cargás vos y son tu responsabilidad, igual que en tu cuaderno.
-          Nosotros solo los guardamos para que vos los veas. No les escribimos, no los usamos para nada propio y no se
-          los mostramos a ningún otro negocio. Los recordatorios de deuda los mandás vos, desde tu WhatsApp.
+          Tus clientes no se registran ni dejan datos en el catálogo. Cuando tocan enviar, el pedido se abre en su
+          WhatsApp y te lo mandan a vos, como cualquier mensaje. Nosotros no lo vemos ni lo guardamos.
         </p>
       </Apartado>
 
       <Apartado titulo="Para qué los usamos">
         <ul>
-          <li>Para que la app funcione: mostrarte tus ventas, tu caja y tus fiados.</li>
-          <li>Para avisarte cosas de tu cuenta: que se termina la prueba, que venció el mes o que pediste una contraseña nueva.</li>
+          <li>Para que el catálogo funcione y muestre tus productos al día.</li>
+          <li>Para avisarte cosas de tu cuenta, como que se termina el mes gratis o que pediste una clave nueva.</li>
           <li>Para darte soporte cuando nos escribís.</li>
-          <li>Para mejorar la app, mirando el uso en general y no lo que anota cada negocio.</li>
+          <li>Para mejorar el catálogo, mirando el uso en general.</li>
         </ul>
       </Apartado>
 
       <Apartado titulo="Dónde están y con quién se comparten">
-        <p>Los datos de la app están en un servidor contratado por Figuriz, con una copia de seguridad diaria. Viajan siempre cifrados (https).</p>
+        <p>Los datos están en un servidor contratado por Figuriz, con una copia de seguridad diaria. Viajan siempre cifrados (https).</p>
         <p>Usamos estos servicios de otras empresas, solo para lo que se indica:</p>
         <ul>
-          <li><strong>Mercado Pago:</strong> para cobrar la suscripción y, si lo conectás, para leer tus cobros.</li>
-          <li><strong>Un servicio de envío de mails:</strong> para mandarte el enlace cuando te olvidás la contraseña.</li>
-          <li><strong>Google Analytics:</strong> en este sitio y en las pantallas de registro e ingreso de la app, para saber cuánta gente entra. No se usa dentro de la app, donde están los datos de tu negocio.</li>
+          <li><strong>Un servicio de envío de mails:</strong> para mandarte el enlace cuando te olvidás la clave.</li>
+          <li><strong>Google Analytics:</strong> en este sitio y en la pantalla de ingreso, para saber cuánta gente entra.</li>
         </ul>
         <p>Fuera de eso, solo entregaríamos datos si una autoridad lo exige por ley.</p>
       </Apartado>
@@ -83,18 +78,16 @@ export default function PrivacidadPage() {
 
       <Apartado titulo="Cuánto tiempo los guardamos">
         <p>
-          Mientras tengas la cuenta. Si se termina la prueba o dejás de pagar, la cuenta queda en modo de solo lectura:
-          seguís viendo y descargando todo, pero no podés anotar. Si pedís que se borre, la borramos junto con sus datos;
-          las copias de seguridad se van renovando solas en los días siguientes.
+          Mientras tengas el catálogo. Si te das de baja o pedís que se borre, lo borramos junto con sus datos; las
+          copias de seguridad se van renovando solas en los días siguientes.
         </p>
       </Apartado>
 
       <Apartado titulo="Tus derechos">
         <p>Podés, en cualquier momento y sin costo:</p>
         <ul>
-          <li><strong>Ver y descargar tus datos:</strong> desde la app, en Más, en un archivo que se abre con Excel.</li>
-          <li><strong>Corregirlos:</strong> desde la app, o escribiéndonos.</li>
-          <li><strong>Pedir que se borren:</strong> escribiendo a <a href="mailto:contacto@figuriz.com">contacto@figuriz.com</a> desde el mail de tu cuenta, o por WhatsApp desde el celular de tu cuenta.</li>
+          <li><strong>Ver y corregir tus datos:</strong> desde el celular, con tu usuario, o escribiéndonos.</li>
+          <li><strong>Pedir una copia o que se borren:</strong> escribiendo a <a href="mailto:contacto@figuriz.com">contacto@figuriz.com</a> desde el mail de tu cuenta, o por WhatsApp desde el celular de tu cuenta.</li>
         </ul>
         <p>
           En Argentina estos derechos están en la Ley 25.326 de Protección de los Datos Personales. Si creés que no
