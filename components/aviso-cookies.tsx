@@ -31,6 +31,7 @@ export function AvisoCookies() {
       window.gtag("consent", "update", {
         analytics_storage: eleccion === "aceptadas" ? "granted" : "denied",
       })
+      window.gtag("event", "respuesta_cookies", { respuesta: eleccion })
     }
     setVisible(false)
   }

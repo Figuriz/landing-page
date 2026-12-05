@@ -65,7 +65,7 @@ export function FAQ() {
             value={`item-${index}`}
             className="border-b border-border last:border-b"
           >
-            <AccordionTrigger className="rounded-none py-5 text-left text-lg font-bold text-foreground hover:no-underline [&>svg]:size-5 [&>svg]:text-foreground">
+            <AccordionTrigger data-medir-pregunta={faq.question} className="rounded-none py-5 text-left text-lg font-bold text-foreground hover:no-underline [&>svg]:size-5 [&>svg]:text-foreground">
               {faq.question}
             </AccordionTrigger>
             <AccordionContent className="max-w-[640px] pb-5 text-base leading-relaxed text-muted-foreground">

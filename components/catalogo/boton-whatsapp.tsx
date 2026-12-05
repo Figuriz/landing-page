@@ -2,7 +2,6 @@
 
 import type { ReactNode } from "react"
 import { FaWhatsapp } from "react-icons/fa"
-import { trackEvent } from "@/lib/analytics"
 
 const MENSAJES = {
   pedir: "Hola, vi el catálogo de pedidos en figuriz.com. Tengo un comercio y quiero saber cómo sería para el mío.",
@@ -18,7 +17,7 @@ const ESTILOS = {
 }
 
 type Props = {
-  /** Desde qué parte de la página se hizo clic; llega a Analytics como etiqueta. */
+  /** Desde qué parte de la página se hizo clic; llega a Analytics como "ubicacion" (ver components/medicion.tsx). */
   origen: string
   children: ReactNode
   variante?: keyof typeof ESTILOS
@@ -36,7 +35,8 @@ export function BotonWhatsapp({ origen, children, variante = "rojo", mensaje = "
     <a
       href={href}
       {...(numero ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      onClick={() => trackEvent({ action: "whatsapp_click", category: "conversion", label: origen })}
+      data-medir-ubicacion={origen}
+      data-medir-mensaje={mensaje}
       className={`inline-flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground ${ESTILOS[variante]} ${className}`}
     >
       {variante !== "enlace" && <FaWhatsapp className="h-[22px] w-[22px] flex-none" aria-hidden="true" />}

@@ -4,7 +4,7 @@ import { Etiqueta } from "./etiqueta"
 
 export function HeroCatalogo() {
   return (
-    <section className="bg-background px-5 pb-11 pt-[5.75rem] sm:px-6 md:pb-16 md:pt-28 lg:px-20 lg:pb-14 lg:pt-[6.5rem]">
+    <section id="inicio" className="bg-background px-5 pb-11 pt-[5.75rem] sm:px-6 md:pb-16 md:pt-28 lg:px-20 lg:pb-14 lg:pt-[6.5rem]">
       <div className="mx-auto grid max-w-[1120px] items-center gap-9 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14">
         <div className="flex flex-col items-start gap-5">
           <h1 className="text-[2.125rem] font-bold leading-[1.12] tracking-[-0.02em] text-foreground md:text-5xl xl:text-[3.375rem]">
