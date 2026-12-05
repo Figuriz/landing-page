@@ -25,7 +25,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: r.title,
     description: r.description,
     alternates: { canonical: url },
-    robots: { index: true, follow: true },
+    // Fuera de Google: Figuriz se presenta solo con el catálogo de pedidos.
+    robots: { index: false, follow: false },
     openGraph: {
       title: `${r.title} · Figuriz`,
       description: r.description,

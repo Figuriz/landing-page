@@ -11,7 +11,7 @@ export function PaginaLegal({ titulo, vigencia, children }: { titulo: string; vi
       <Header />
       <article className="px-5 pb-16 pt-28 sm:px-6 md:pb-24 md:pt-36 lg:px-20">
         <div className="mx-auto max-w-[720px]">
-          <Etiqueta chica>Mostrador · Figuriz</Etiqueta>
+          <Etiqueta chica>Figuriz</Etiqueta>
           <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-[-0.02em] text-foreground md:text-[3.25rem]">
             {titulo}
           </h1>

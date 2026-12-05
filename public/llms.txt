@@ -1,56 +1,36 @@
 # Figuriz
 
-> Figuriz hace catálogos de pedidos por WhatsApp para comercios de toda Argentina: un enlace con los productos y precios del comercio, donde el cliente elige y el pedido llega armado al WhatsApp del negocio. También hace Mostrador (ventas y caja del día), sistemas a medida por rubro y automatizaciones.
+> Figuriz arma catálogos de pedidos por WhatsApp para comercios de toda Argentina: un enlace propio con los productos y precios del comercio, donde el cliente elige desde el celular y el pedido llega armado al WhatsApp del negocio.
 
 ## Qué hacemos
 
-- [Catálogo de pedidos por WhatsApp](https://figuriz.com): Figuriz arma el catálogo con la lista de precios del comercio y le da un enlace propio para poner en Instagram o pasar por WhatsApp. El cliente no instala nada: elige, toca enviar y el pedido llega completo al WhatsApp del negocio. El comercio cambia productos y precios desde el celular con su clave. Primer mes gratis; después, mensualidad fija sin costo de armado. Lo usa Punto Fruta, verdulería de Necochea (https://www.instagram.com/puntofruta.neco/).
-- [Mostrador](https://figuriz.com/mostrador): sistema para kioscos, almacenes, despensas, carnicerías, verdulerías, ferreterías, pet shops, tiendas de ropa, bazares, peluquerías y barberías. Se usa desde el celular, sin instalar nada: ventas en dos toques (solo el monto o tocando productos), caja del día separada por medio de pago (efectivo, Mercado Pago, Cuenta DNI, transferencia, tarjeta), gastos y retiros, cierre de caja y resumen del mes. El comercio se registra solo en https://mostrador.figuriz.com/Registro y lo prueba gratis un mes, sin tarjeta; después es una cuota mensual. No tiene control de stock, lector de código de barras ni factura electrónica, y necesita conexión a internet. Los datos se pueden descargar en un archivo que abre Excel.
-- Sistemas a medida: pedidos, stock, cuentas corrientes, turnos u órdenes de trabajo, pensados para usar desde el celular. Se entregan por etapas.
-- Páginas web: con fotos y reseñas reales del negocio y consultas que llegan armadas por WhatsApp. Listas en una o dos semanas.
-- Asistente de WhatsApp: responde consultas con los datos del negocio, toma turnos o reservas y deriva a una persona cuando hace falta. Usa la API oficial de WhatsApp. Abono mensual.
-- Integraciones con el sistema de gestión que el negocio ya usa, automatizaciones y lectura de documentos.
-- [Automatizaciones a precio cerrado](https://figuriz.com/automatizaciones): cobros de Mercado Pago a la planilla, avisos de deuda y recordatorios por WhatsApp, control de facturas de proveedores con el QR de ARCA, actualización de listas de precios y resumen semanal al celular. Se adaptan a lo que el negocio ya usa.
+- [Catálogo de pedidos por WhatsApp](https://figuriz.com): Figuriz arma el catálogo con la lista de precios del comercio y le da un enlace propio para poner en Instagram, en el estado de WhatsApp o mandar a sus clientes.
+- El cliente no instala nada ni se registra: abre el enlace, busca, elige cantidades (también por kilo), indica si es envío o retiro y toca enviar. El pedido sale por su WhatsApp, completo y con el total, hacia el WhatsApp del negocio.
+- El comercio cambia productos, precios y fotos desde el celular con su usuario y su clave, y el catálogo queda al día en el momento.
+- Sirve para pedidos de todos los días y para los encargos de las fiestas de fin de año.
 
-## Cómo trabajamos
+## Para quién
 
-- Primera charla de 20 minutos, sin costo.
-- Propuesta por escrito, por etapas, con alcance y precio cerrados antes de empezar.
-- El dominio, las cuentas y los datos quedan a nombre del cliente.
-- Trabajamos con todo el país por videollamada y WhatsApp.
+Comercios que hoy toman pedidos por mensaje: verdulerías, fiambrerías, fábricas de pastas, carnicerías, pollerías, almacenes, vinotecas, dietéticas, rotiserías, kioscos y distribuidoras. Si el comercio manda su lista de precios por WhatsApp, le sirve.
 
-## Demos por rubro
+## Precio
 
-- [Todas las demos](https://figuriz.com/demos)
-- [Distribuidoras](https://figuriz.com/demos/demo-pedidos): pedidos desde el celular, stock y facturación.
-- [Fábricas de quesos y fiambres](https://figuriz.com/demos/demo-fabrica): lotes, vencimientos y stock por local.
-- [Corralones y ferreterías](https://figuriz.com/demos/demo-corralon): presupuestos, cuentas corrientes y entregas.
-- [Talleres mecánicos](https://figuriz.com/demos/demo-taller): órdenes de trabajo e historial por patente.
-- [Cabañas y hoteles](https://figuriz.com/demos/demo-cabanas): reservas de varios canales en una grilla.
-- [Restaurantes](https://figuriz.com/demos/demo-restaurante): mesas en tiempo real y lista de espera.
-- [Salones de eventos](https://figuriz.com/demos/demo-salon): calendario, presupuestos y señas.
-- [Inmobiliarias](https://figuriz.com/demos/demo-inmobiliaria): cobros, ajustes y liquidaciones a propietarios.
-- [Consultorios](https://figuriz.com/demos/demo-consultorio): turnos online y confirmaciones.
-- [Veterinarias](https://figuriz.com/demos/demo-veterinaria): fichas de mascotas y recordatorios de vacunas.
-- [Repuestos y autopartes](https://figuriz.com/demos/demo-repuestos): búsqueda por vehículo y consultas de WhatsApp.
-- [Agencias de usados](https://figuriz.com/demos/demo-usados): stock, consultas y transferencias.
-- [Agronomías](https://figuriz.com/demos/demo-agronomia): cuentas de productores en dólares y pesos.
-- [Acopios y cooperativas](https://figuriz.com/demos/demo-acopio): stock por productor y portal del productor.
-- [Expresos y logística](https://figuriz.com/demos/demo-transporte): seguimiento de envíos y hojas de ruta.
-- [Gimnasios](https://figuriz.com/demos/demo-gimnasio): control de cuotas en la entrada.
-- [Mueblerías y tiendas de deco](https://figuriz.com/demos/demo-muebleria): stock por color y medida, señas, encargos a fábrica y entregas.
+Primer mes gratis y sin costo de armado. Después, una mensualidad fija; el valor se consulta por WhatsApp.
+
+## Clientes
+
+- Punto Fruta, verdulería de Necochea: sus clientes hacen los pedidos desde el catálogo (https://www.instagram.com/puntofruta.neco/).
+
+## Preguntas frecuentes
+
+- ¿Cuánto tarda en estar listo? Pocos días desde que el comercio pasa su lista de precios. Se muestra antes de compartirlo con los clientes.
+- ¿Los clientes tienen que bajarse una aplicación? No. Abren el enlace desde el celular y el pedido sale por su WhatsApp.
+- ¿Quién actualiza los precios? El comercio, desde el celular.
+- Ya uso un sistema de ventas, ¿tengo que cambiarlo? No. El catálogo solo recibe los pedidos y convive con lo que ya se usa para vender y facturar.
 
 ## Contacto
 
 - WhatsApp: +54 9 249 449-5524
 - Email: contacto@figuriz.com
 - Instagram: https://www.instagram.com/figuriz.web/
-- Probar Mostrador gratis: https://mostrador.figuriz.com/Registro
 - Web: https://figuriz.com
-
-## Preguntas frecuentes sobre Mostrador
-
-- ¿Es gratis? El primer mes sí, sin tarjeta. Después es una cuota mensual fija.
-- ¿Hace falta computadora? No. Se usa desde el celular, en el navegador.
-- ¿Hay que cargar todos los productos? No. Se puede vender poniendo solo el monto y cómo pagaron.
-- ¿Tiene stock o factura electrónica? No por ahora.

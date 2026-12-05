@@ -32,7 +32,8 @@ export const metadata: Metadata = {
   title: "Demos por rubro",
   description:
     "Sistemas a medida para negocios de todo el país. Probá una demo de tu rubro: pedidos, stock, turnos, cuentas corrientes y avisos por WhatsApp.",
-  robots: { index: true, follow: true },
+  // Lo viejo (sistemas a medida) queda publicado pero fuera de Google: Figuriz se presenta solo con el catálogo.
+  robots: { index: false, follow: false },
   alternates: { canonical: "https://figuriz.com/demos" },
 }
 
@@ -121,10 +122,6 @@ export default function DemosPage() {
             <p className="mt-6 text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl animate-fade-in-up animation-delay-200">
               Armamos sistemas a medida para negocios de todo el país, pensados para usar desde el celular.
               Elegí tu rubro y probá: tocá, cargá y mirá cómo se vería. No se rompe nada.
-            </p>
-            <p className="mt-4 text-sm text-muted-foreground animate-fade-in-up animation-delay-200">
-              ¿Tenés un almacén, un kiosco, una carnicería o una ferretería?{" "}
-              <Link href="/mostrador" className="font-semibold text-primary hover:underline underline-offset-4">Mirá Mostrador</Link>
             </p>
           </div>
         </div>

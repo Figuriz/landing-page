@@ -3,9 +3,6 @@ import Image from "next/image"
 import { FaFacebook, FaInstagram, FaTiktok } from "react-icons/fa"
 
 const enlaces = [
-  { href: "/mostrador", texto: "Mostrador" },
-  { href: "/demos", texto: "Demos por rubro" },
-  { href: "/automatizaciones", texto: "Automatizaciones" },
   { href: "/terminos", texto: "Términos" },
   { href: "/privacidad", texto: "Privacidad" },
 ]
