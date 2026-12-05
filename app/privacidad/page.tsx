@@ -15,7 +15,7 @@ export default function PrivacidadPage() {
       <Apartado titulo="En pocas palabras">
         <ul>
           <li>Guardamos lo que hace falta para que tu catálogo funcione: tus productos, precios y fotos. Nada más.</li>
-          <li>No guardamos los pedidos ni los datos de tus clientes: el pedido viaja por WhatsApp, de su celular al tuyo.</li>
+          <li>Los pedidos que entran por tu catálogo quedan guardados para que los veas en tu panel. Solo los ves vos.</li>
           <li>No vendemos ni compartimos tus datos con nadie.</li>
           <li>Cada comercio ve y cambia solo lo suyo.</li>
         </ul>
@@ -31,13 +31,17 @@ export default function PrivacidadPage() {
       <Apartado titulo="Qué datos guardamos">
         <p><strong>De tu cuenta:</strong> el nombre de tu negocio, tu celular o tu mail (es tu usuario) y tu clave, que se guarda cifrada: no la podemos leer.</p>
         <p><strong>Lo que muestra tu catálogo:</strong> tus productos, precios, categorías, fotos y logo; el WhatsApp del negocio, la dirección, los horarios y cómo hacés los envíos o retiros.</p>
-        <p><strong>Datos de uso:</strong> cuántas veces por día se abre tu catálogo y cuántos pedidos se arman, sin saber quién los hizo ni qué pidió. Nos sirve para mostrarte cómo te va y darte soporte.</p>
+        <p><strong>Los pedidos de tu catálogo:</strong> qué productos y cuántos, el total, el nombre que pone tu cliente, si retira o pide envío (y la dirección, si la pone), cómo paga y la nota. Los guardamos para que los veas en tu panel, con los números de tu semana.</p>
+        <p><strong>Datos de uso:</strong> cuántas veces por día se abre tu catálogo y cuántos pedidos salen. Nos sirve para mostrarte cómo te va y darte soporte.</p>
       </Apartado>
 
       <Apartado titulo="Los datos de tus clientes">
         <p>
-          Tus clientes no se registran ni dejan datos en el catálogo. Cuando tocan enviar, el pedido se abre en su
-          WhatsApp y te lo mandan a vos, como cualquier mensaje. Nosotros no lo vemos ni lo guardamos.
+          Tus clientes no se registran ni crean una cuenta. Cuando tocan enviar, el pedido se abre en su WhatsApp y te lo
+          mandan a vos, y además queda anotado en tu panel con el nombre, la entrega, el pago y la nota que ellos escriben.
+          El catálogo se lo avisa al lado del botón de enviar. No guardamos su número de teléfono, solo lo que escriben en el
+          pedido. Esos pedidos los ves solo vos; no los usamos para nada más ni se los pasamos a nadie. Si un cliente quiere
+          que se borre su pedido, puede pedírtelo a vos o escribirnos.
         </p>
       </Apartado>
 
