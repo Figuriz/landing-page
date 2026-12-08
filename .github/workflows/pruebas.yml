@@ -1,0 +1,64 @@
+# Corre todas las pruebas en cada PR y en cada cambio a main. Con "main" protegida, un PR en rojo no se puede mergear.
+name: Pruebas
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    name: Pruebas (tipos, compilación y Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      RESEND_API_KEY: re_prueba # Solo para compilar: las pruebas no mandan mails.
+      NEXT_PUBLIC_WHATSAPP_NUMBER: "5490000000000"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            e2e/package-lock.json
+
+      - name: Instalar
+        run: npm ci
+
+      - name: Revisar tipos
+        run: npx tsc --noEmit
+
+      - name: Compilar
+        run: npm run build
+
+      - name: Instalar Playwright
+        working-directory: e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Pruebas de punta a punta (celular, tablet y PC)
+        working-directory: e2e
+        run: npx playwright test
+
+      - name: Guardar el informe de Playwright
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe-playwright
+          path: |
+            e2e/playwright-report
+            e2e/test-results
+          retention-days: 14
