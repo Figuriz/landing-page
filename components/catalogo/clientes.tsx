@@ -107,7 +107,7 @@ export function Clientes() {
             Lo armamos con tu lista de precios y lo probás un mes gratis.
           </p>
         </div>
-        <BotonWhatsapp origen="clientes" variante="negro" className="whitespace-nowrap">
+        <BotonWhatsapp origen="clientes" variante="mediano" className="whitespace-nowrap">
           Quiero el mío
         </BotonWhatsapp>
       </div>
