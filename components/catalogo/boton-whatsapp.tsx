@@ -8,7 +8,7 @@ const MENSAJES = {
   precio: "Hola, vi el catálogo de pedidos en figuriz.com. ¿Cuánto sale por mes?",
 }
 
-// Los botones van en verde WhatsApp (con letra oscura, ver --whatsapp en app/globals.css) para que se reconozcan
+// Los botones van en verde WhatsApp (con letra blanca, ver --whatsapp en app/globals.css) para que se reconozcan
 // de un vistazo. El verde queda reservado para lo que abre WhatsApp.
 const ESTILOS = {
   grande: "min-h-14 gap-2.5 whitespace-nowrap rounded-xl bg-whatsapp px-4 text-base font-bold text-whatsapp-texto hover:bg-whatsapp-hover min-[400px]:px-6 min-[400px]:text-lg md:px-7",

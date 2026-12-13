@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 // Los botones que abren el WhatsApp de Figuriz van en verde WhatsApp, para que se reconozcan de un vistazo
-// (13/12/2026, Santiago: en rojo "no se entienden"). En la web el verde queda reservado para WhatsApp.
+// (13/12/2026, Santiago: en rojo "no se entienden"; y con letra blanca). En la web el verde queda reservado para WhatsApp.
 // Corre en celular, tablet y PC.
 
 type Color = [number, number, number];
@@ -42,6 +42,7 @@ test("Los botones de WhatsApp del inicio son verdes y su texto se lee bien", asy
   for (const d of conFondo) {
     const [r, g, b] = aColor(d.fondo).rgb;
     expect(g > r + 60 && g > b + 40, `${d.origen}: el fondo ${d.fondo} no es verde`).toBe(true);
+    expect(aColor(d.texto).rgb, `${d.origen}: la letra no es blanca`).toEqual([255, 255, 255]);
     // Letra de 16 px en negrita: hace falta 4.5 a 1 como mínimo (WCAG AA).
     expect(contraste(aColor(d.fondo).rgb, aColor(d.texto).rgb), `${d.origen}: poco contraste`).toBeGreaterThanOrEqual(4.5);
   }

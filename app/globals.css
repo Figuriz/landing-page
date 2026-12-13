@@ -53,11 +53,11 @@ html {
   --sidebar-ring: #C1121F;
   --rojo-fondo: #C1121F;
   --rojo-fondo-hover: #E11D2E;
-  /* Verde WhatsApp: solo para los botones que abren WhatsApp. La letra va oscura porque la blanca
-     sobre este verde no se lee (contraste 2 a 1); la oscura da 8.8 a 1 (7.1 a 1 con el mouse encima). */
-  --whatsapp: #25D366;
-  --whatsapp-hover: #1EBE5A;
-  --whatsapp-texto: #111B21;
+  /* Verde WhatsApp: solo para los botones que abren WhatsApp. Es un tono más oscuro que el #25D366 de la marca
+     porque la letra va blanca y sobre ese verde no se lee (contraste 2 a 1); este da 5 a 1 (6.6 a 1 con el mouse encima). */
+  --whatsapp: #15803D;
+  --whatsapp-hover: #116B32;
+  --whatsapp-texto: #FFFFFF;
 }
 
 .dark {
