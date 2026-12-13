@@ -91,11 +91,11 @@ summary{cursor:pointer;color:var(--verde);font-weight:650;padding:6px 0}
 </style>
 </head>
 <body>
-<div class="muestra">Ejemplo armado por Figuriz · productos y precios de muestra</div>
+<div class="muestra">Ejemplo armado por Figuriz con su lista de precios del 13/12</div>
 <header class="top"><div class="ancho">
   <div class="marca">
-    <div class="logo logo-t" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 15c-4-3-12-3-14 5-2 9 4 20 9 21 2 .4 3-1 5-1s3 1.4 5 1c5-1 11-12 9-21-2-8-10-8-14-5Z" fill="#e2502c"/><path d="M24 16c0-4 1-7 3-9" stroke="#5a3a1a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M26 10c3-4 9-4 11-2-2 4-7 5-11 2Z" fill="#2f6b2a"/></svg></div>
-    <div><h1>Dulce Naranja</h1><p>Frutería y verdulería</p></div>
+    <img class="logo" src="/demos/dulce-naranja/logo.webp" width="64" height="64" alt="Logo de La Auténtica Dulce Naranja">
+    <div><h1>Dulce Naranja</h1><p>Frutas y verduras de verdad</p></div>
   </div>
   <ul class="datos">
     <li><b>Necochea</b> · 2 sucursales: Av. 75 y 40 · 50 y 57</li>
@@ -110,7 +110,7 @@ summary{cursor:pointer;color:var(--verde);font-weight:650;padding:6px 0}
 
 <main class="ancho" id="lista"></main>
 
-<p class="pie ancho">Este es un ejemplo. Los productos y los precios son de muestra: la frutería carga los suyos y los cambia cuando quiere desde el celular.<br>Hecho por <a href="https://figuriz.com" target="_blank" rel="noopener">Figuriz</a></p>
+<p class="pie ancho">Este es un ejemplo con la lista minorista de Dulce Naranja. Los precios se cambian cuando quieran desde el celular.<br>Hecho por <a href="https://figuriz.com" target="_blank" rel="noopener">Figuriz</a></p>
 
 <div class="carrito"><button id="ver" type="button" disabled><span id="cant">Tocá Agregar para armar tu pedido</span><span id="total"></span></button></div>
 
@@ -147,7 +147,7 @@ summary{cursor:pointer;color:var(--verde);font-weight:650;padding:6px 0}
         <label><input type="radio" name="pago" value="Transferencia"> Transferencia</label>
       </div>
       <label class="t" for="nota">Aclaraciones (opcional)</label>
-      <textarea class="campo" id="nota" rows="2" placeholder="Ej.: las bananas no muy maduras, el timbre no anda"></textarea>
+      <textarea class="campo" id="nota" rows="2" placeholder="Ej.: los tomates no muy maduros, el timbre no anda"></textarea>
     </form>
     <details><summary>Ver cómo le llega el mensaje a la frutería</summary><div class="vista" id="vista"></div></details>
     <p class="falta" id="falta" role="status"></p>
@@ -160,45 +160,74 @@ summary{cursor:pointer;color:var(--verde);font-weight:650;padding:6px 0}
 // Ejemplo para Dulce Naranja (Verdu Dulcenaranja, Necochea; 2 sucursales: Av. 75 y 40, 50 y 57).
 // Llegó por el anuncio de Meta el 13/12/2026. Copia del ejemplo de frutería con elección de sucursal:
 // el pedido va al WhatsApp de la sucursal elegida (por ahora las dos al número que escribió).
-// Productos y precios de muestra (diciembre 2026). Lo que va por kilo se pide de a medio kilo.
+// Productos y precios: su LISTA MINORISTA del 13/12/2026 (copia en knowledge/claude/demos/dulce-naranja/).
+// Sin precio en la lista y fuera por ahora: mix semillas, mix parrilla, mix a las brasas, mix curry, nuez moscada, canela.
+// A confirmar: morrón amarillo ($500 kg), zapallito verde a $300 kg, unidad de puerro/apio/hinojo. Lo que va por kilo se pide de a medio kilo.
 // Cada producto: [nombre, detalle, precio, 'kg' si va por kilo].
 const WA={'Av. 75 y 40':'5492262539402','50 y 57':'5492262539402'};
 const DATA=[
- ['Frutas de estación','Lo que está mejor en esta época.',[
-  ['Durazno amarillo','',4200,'kg'],
-  ['Cereza','',12000,'kg'],
-  ['Frutilla','',7500,'kg'],
-  ['Damasco','',5500,'kg'],
-  ['Ciruela','',4500,'kg'],
-  ['Sandía entera','Unidad de 7 kg aprox.',8500],
-  ['Melón','Unidad',4500]]],
- ['Frutas de todos los días','',[
-  ['Banana Ecuador','',2900,'kg'],
-  ['Manzana roja','',3200,'kg'],
-  ['Manzana verde','',3500,'kg'],
-  ['Pera','',3000,'kg'],
-  ['Naranja de jugo','',1500,'kg'],
-  ['Limón','',2500,'kg'],
-  ['Kiwi','',6000,'kg'],
-  ['Palta Hass','Unidad',2500]]],
- ['Verduras','',[
-  ['Papa','',1300,'kg'],
+ ['Verduras por kilo','',[
+  ['Papa limpia','',2500,'kg'],
+  ['Papín','',3800,'kg'],
   ['Cebolla','',1200,'kg'],
-  ['Tomate redondo','',3200,'kg'],
-  ['Tomate perita','',2800,'kg'],
-  ['Zanahoria','',1400,'kg'],
-  ['Zapallito','',2200,'kg'],
-  ['Morrón rojo','',6500,'kg'],
-  ['Batata','',2000,'kg'],
-  ['Lechuga','Planta',1800],
-  ['Acelga','Atado',1500],
-  ['Choclo','Unidad',900],
-  ['Ajo','Cabeza',700]]],
- ['Combos y más','',[
-  ['Bolsón de verdura para la semana','Papa, cebolla, zanahoria, tomate y zapallito: 7 kg',9500],
-  ['Ensalada de frutas','Pote de 1 kg, hecha en el día',7000],
-  ['Exprimido de naranja','Botella de 1 litro',3500],
-  ['Maple de huevos','30 unidades',9500]]]
+  ['Cebolla de primera','',1800,'kg'],
+  ['Cebolla morada','',2500,'kg'],
+  ['Tomate chico','',1600,'kg'],
+  ['Tomate mediano','',1800,'kg'],
+  ['Tomate grande','',2000,'kg'],
+  ['Tomate cherry','',3500,'kg'],
+  ['Zapallo princesa','',3200,'kg'],
+  ['Zapallo anco','',1500,'kg'],
+  ['Zapallo cabutia','',2800,'kg'],
+  ['Zapallito verde','',1000,'kg'],
+  ['Zucchini','',3000,'kg'],
+  ['Berenjena','',2400,'kg'],
+  ['Batata','',2800,'kg'],
+  ['Boniato','',3800,'kg'],
+  ['Remolacha','',1800,'kg'],
+  ['Repollo','',800,'kg'],
+  ['Chaucha ancha','',2000,'kg'],
+  ['Morrón verde','',1800,'kg'],
+  ['Ají dulce','',2600,'kg'],
+  ['Limón','',2200,'kg'],
+  ['Jengibre','',6000,'kg']]],
+ ['Bolsas y promos','',[
+  ['Papa x 2 kg','Bolsa de 2 kg',3000],
+  ['Cebolla x 2 kg','Bolsa de 2 kg',1800],
+  ['Zanahoria x 2 kg','Bolsa de 2 kg',1600],
+  ['Mandioca x 2 kg','Bolsa de 2 kg',3000],
+  ['Acelga o espinaca: 2 atados','Promo 2 por $2.000',2000],
+  ['Palta x 3','3 unidades',2000],
+  ['Ajo x 3','3 cabezas',1000],
+  ['Ajo x 5','5 cabezas',1000],
+  ['Ají picante x 10','10 unidades',1000]]],
+ ['Hojas, atados y aromáticas','',[
+  ['Acelga o espinaca','Atado',1200],
+  ['Perejil','Atado',1000],
+  ['Verdeo','Atado',1500],
+  ['Cilantro','Atado',2000],
+  ['Puerro','Unidad',2000],
+  ['Apio','Unidad',1500],
+  ['Hinojo','Unidad',1000],
+  ['Espárrago','Atado',4000],
+  ['Radicheta','Paquete',800],
+  ['Albahaca','Unidad',750],
+  ['Ciboulette','Unidad',2000],
+  ['Romero fresco','Unidad',2000],
+  ['Ajo grande','Unidad',1200]]],
+ ['Condimentos y almacén','',[
+  ['Orégano','',2200],
+  ['Perejil deshidratado','',2200],
+  ['Laurel','',1800],
+  ['Romero seco','',1000],
+  ['Comino','',2200],
+  ['Pimienta blanca','',2200],
+  ['Crocante para carnes','',1700],
+  ['Cocina en bolsa','',2500],
+  ['Maní saborizado','',1500],
+  ['Maní','250 g',1600],
+  ['Tomate triturado','',2450],
+  ['Duraznos en almíbar','Frasco de 1,7 kg',23000]]]
 ];
 // Para cuándo: lo antes posible o mañana/tarde de los próximos días.
 (function(){const sel=document.getElementById('cuando');const dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
