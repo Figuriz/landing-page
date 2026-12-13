@@ -8,10 +8,12 @@ const MENSAJES = {
   precio: "Hola, vi el catálogo de pedidos en figuriz.com. ¿Cuánto sale por mes?",
 }
 
+// Los botones van en verde WhatsApp (con letra blanca, ver --whatsapp en app/globals.css) para que se reconozcan
+// de un vistazo. El verde queda reservado para lo que abre WhatsApp.
 const ESTILOS = {
-  rojo: "min-h-14 gap-2.5 whitespace-nowrap rounded-xl bg-rojo-fondo px-4 text-base font-bold text-primary-foreground hover:bg-rojo-fondo-hover min-[400px]:px-6 min-[400px]:text-lg md:px-7",
-  negro: "min-h-12 gap-2 rounded-[10px] bg-foreground px-5 text-base font-bold text-background hover:opacity-85",
-  compacto: "min-h-11 gap-2 rounded-[10px] bg-rojo-fondo px-4 text-base font-bold text-primary-foreground hover:bg-rojo-fondo-hover",
+  grande: "min-h-14 gap-2.5 whitespace-nowrap rounded-xl bg-whatsapp px-4 text-base font-bold text-whatsapp-texto hover:bg-whatsapp-hover min-[400px]:px-6 min-[400px]:text-lg md:px-7",
+  mediano: "min-h-12 gap-2 rounded-[10px] bg-whatsapp px-5 text-base font-bold text-whatsapp-texto hover:bg-whatsapp-hover",
+  compacto: "min-h-11 gap-2 rounded-[10px] bg-whatsapp px-4 text-base font-bold text-whatsapp-texto hover:bg-whatsapp-hover",
   enlace:
     "min-h-11 gap-2 text-base font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-4 hover:text-rojo-fondo",
 }
@@ -25,7 +27,7 @@ type Props = {
   className?: string
 }
 
-export function BotonWhatsapp({ origen, children, variante = "rojo", mensaje = "pedir", className = "" }: Props) {
+export function BotonWhatsapp({ origen, children, variante = "grande", mensaje = "pedir", className = "" }: Props) {
   const numero = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, "")
   const href = numero
     ? `https://wa.me/${numero}?text=${encodeURIComponent(MENSAJES[mensaje])}`
