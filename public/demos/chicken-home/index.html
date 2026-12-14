@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
-<title>Pollo y huevos · Pedidos (ejemplo)</title>
-<meta name="description" content="Ejemplo de catálogo de pedidos por WhatsApp para un emprendimiento de pollo y huevos de Necochea.">
+<title>Chicken Home · Pedidos (ejemplo)</title>
+<meta name="description" content="Ejemplo de catálogo de pedidos por WhatsApp para Chicken Home, combos de pollo y huevos de Necochea.">
 <style>
 :root{--verde:#1d4a38;--verde2:#163a2c;--am:#f5c518;--am-suave:#fdf3c7;--fondo:#f8f6ef;--carta:#fff;--tinta:#17130f;--gris:#5f5a50;--linea:#e4dfd0;--ok:#1f8a4c;--rojo:#b3261e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -18,7 +18,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .muestra{background:var(--am);color:#2b2200;font-size:13px;font-weight:600;text-align:center;padding:7px 14px}
 .top{background:#fff;border-bottom:4px solid var(--verde);padding:16px 16px 14px}
 .marca{display:flex;align-items:center;gap:14px}
-.ini{display:grid;place-items:center;background:var(--am);color:var(--verde);font-weight:900;font-size:30px}
+.ini{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;color:var(--rojo);line-height:1;border:2px solid var(--am)}.ini span{font-weight:900;font-size:12.5px;letter-spacing:-.2px}.ini small{font-size:11px;font-weight:600;letter-spacing:.5px}@media (min-width:700px){.ini span{font-size:15px}.ini small{font-size:13px}}
 .logo{width:64px;height:64px;border-radius:50%;flex:none;border:1px solid var(--linea);background:#fff;object-fit:cover}
 .marca h1{margin:0;font-size:25px;font-weight:900;letter-spacing:.2px;line-height:1.1}
 .marca p{margin:3px 0 0;font-size:14px;color:var(--gris)}
@@ -91,8 +91,8 @@ summary{cursor:pointer;color:var(--verde);font-weight:650;padding:6px 0}
 <div class="muestra">Ejemplo armado por Figuriz · los precios son de muestra</div>
 <header class="top"><div class="ancho">
   <div class="marca">
-    <div class="logo ini" aria-hidden="true">B</div>
-    <div><h1>Pollo y huevos</h1><p>Combos de pollo, milanesas y huevos · Necochea</p></div>
+    <div class="logo ini" role="img" aria-label="Logo de Chicken Home"><span>CHICKEN</span><small>HOME</small></div>
+    <div><h1>Chicken Home</h1><p>Combos de pollo, milanesas y huevos · Necochea</p></div>
   </div>
   <ul class="datos">
     <li>Retiro de <b>15:30 a 16:00</b></li>
@@ -139,7 +139,7 @@ summary{cursor:pointer;color:var(--verde);font-weight:650;padding:6px 0}
 </div>
 
 <script>
-// Ejemplo para el emprendimiento de Belén (Necochea): combos de pollo y huevos, retiro de 15:30 a 16:00.
+// Ejemplo para Chicken Home, el emprendimiento de Belén (Necochea, @chickennhome): combos de pollo y huevos, retiro de 15:30 a 16:00.
 // Precios y stock de muestra. Cada producto: [nombre, detalle, precio, unidad, stock, antes].
 // unidad 'kg' = se pide de a medio kilo. stock = cuántos quedan (0 = sin stock).
 const WA='5492262335131';
@@ -168,8 +168,8 @@ const items={};DATA.forEach(([cat,sub,ps])=>ps.forEach(([n,d,p,u,st,an])=>{items
 // Máximo de pasos según el stock (en kilo, cada paso es medio kilo).
 const tope=(it)=>it.kg?it.st*2:it.st;
 let cant={},filtro='';
-try{const g=JSON.parse(localStorage.getItem('belen-pedido')||'{}');for(const k in g)if(items[k]&&Number.isInteger(g[k])&&g[k]>0&&g[k]<=tope(items[k]))cant[k]=g[k]}catch(e){}
-const guardar=()=>{try{localStorage.setItem('belen-pedido',JSON.stringify(cant))}catch(e){}};
+try{const g=JSON.parse(localStorage.getItem('chickenhome-pedido')||'{}');for(const k in g)if(items[k]&&Number.isInteger(g[k])&&g[k]>0&&g[k]<=tope(items[k]))cant[k]=g[k]}catch(e){}
+const guardar=()=>{try{localStorage.setItem('chickenhome-pedido',JSON.stringify(cant))}catch(e){}};
 const cuanto=(it,q)=>it.kg?(q/2).toLocaleString('es-AR')+' kg':String(q);
 const sub=(it,q)=>it.p*(it.kg?q/2:q);
 
@@ -213,7 +213,7 @@ function armar(){
   $('lineas').innerHTML=ls.map(l=>`<div class="linea"><span>${cuanto(l.it,l.q)} × ${esc(l.it.n)}</span><span>${peso(l.sub)}</span></div>`).join('');
   $('tot2').textContent=peso(tot);
   const nom=$('nom').value.trim(),nota=$('nota').value.trim();
-  let t='*PEDIDO DE PRUEBA* (ejemplo del catálogo)\n\n*Pedido de pollo y huevos*\n';
+  let t='*PEDIDO DE PRUEBA* (ejemplo del catálogo)\n\n*Pedido para Chicken Home*\n';
   t+=ls.map(l=>`• ${cuanto(l.it,l.q)} × ${l.it.n}: ${peso(l.sub)}`).join('\n');
   t+=`\n*${hayKg?'Total aproximado':'Total'}: ${peso(tot)}*\n\n`;
   t+=`Nombre: ${nom||'…'}\n`;

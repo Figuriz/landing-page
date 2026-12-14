@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// Ejemplo del catálogo de combos de pollo y huevos para Belén (/demos/belen): el cliente arma un pedido con combos,
+// Ejemplo del catálogo de combos de pollo y huevos para Chicken Home, de Belén (/demos/chicken-home): el cliente arma un pedido con combos,
 // respeta el stock, elige el día de retiro (15:30 a 16:00) y el botón abre el WhatsApp de Belén con todo escrito.
 // Corre en celular, tablet y PC.
 
@@ -10,7 +10,7 @@ const prod = (page: Page, nombre: string) =>
 test.beforeEach(async ({ page }) => {
   // Lunes 14/12/2026 a las 11.
   await page.clock.setFixedTime(new Date("2026-12-14T11:00:00-03:00"));
-  await page.goto("/demos/belen");
+  await page.goto("/demos/chicken-home");
 });
 
 test("Están los combos y los productos, con stock y sin stock", async ({ page }) => {
@@ -42,6 +42,7 @@ test("Arma un pedido con combos y lo manda por WhatsApp a Belén para retirar", 
   expect(href.startsWith("https://wa.me/5492262335131?text=")).toBe(true);
   const texto = decodeURIComponent(href.split("?text=")[1]);
   expect(texto).toContain("*PEDIDO DE PRUEBA*");
+  expect(texto).toContain("*Pedido para Chicken Home*");
   expect(texto).toContain("• 2 × Combo Familiar: $82.000");
   expect(texto).toContain("• 1 kg × Milanesas: $8.900");
   expect(texto).toContain("• 1 × Maple de huevos x30: $7.500");
