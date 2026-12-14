@@ -185,7 +185,8 @@ function boton(k){const q=cant[k]||0,it=items[k];
   if(!it.st)return `<button class="agr" type="button" disabled aria-label="${esc(it.n)} sin stock">Sin stock</button>`;
   return q?`<div class="cantidad"><button type="button" data-k="${k}" data-d="-1" aria-label="Quitar ${it.kg?'medio kilo':'uno'}">−</button><b>${cuanto(it,q)}</b><button type="button" data-k="${k}" data-d="1" aria-label="Sumar ${it.kg?'medio kilo':'uno'}"${q>=tope(it)?' disabled':''}>+</button></div>`
           :`<button class="agr" type="button" data-k="${k}" data-d="${it.kg?2:1}">Agregar</button>`}
-function stockTxt(it){return !it.st?'<div class="stock no">Sin stock</div>':`<div class="stock">Quedan ${it.st}${it.kg?' kg':''}</div>`}
+// La cantidad que queda no se muestra: solo se avisa cuando no hay.
+function stockTxt(it){return it.st?'':'<div class="stock no">Sin stock</div>'}
 function render(){
   const f=sinAc(filtro.trim());let html='';
   DATA.forEach(([cat,subt,ps])=>{
