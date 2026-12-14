@@ -28,6 +28,15 @@ test("Cada producto muestra su foto y todas cargan", async ({ page }) => {
   expect(ancho).toBeLessThanOrEqual(0);
 });
 
+test("Lleva el nombre de la verdulería y la foto del local como logo", async ({ page }) => {
+  await expect(page).toHaveTitle(/Verdulería G&P/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Verdulería G&P");
+  const logo = page.locator("img.logo");
+  await expect(logo).toHaveAttribute("src", "/demos/gaby/local.webp");
+  await expect(logo).toHaveJSProperty("complete", true);
+  expect(await logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+});
+
 test("Arma un pedido con sus precios y lo manda a su WhatsApp", async ({ page }) => {
   const cereza = producto(page, "Cereza");
   await cereza.getByRole("button", { name: "Agregar" }).click();
@@ -51,6 +60,7 @@ test("Arma un pedido con sus precios y lo manda a su WhatsApp", async ({ page })
   const href = (await page.locator("#enviar").getAttribute("href")) ?? "";
   expect(href.startsWith("https://wa.me/5492262588742?text=")).toBe(true);
   const texto = decodeURIComponent(href.split("?text=")[1]);
+  expect(texto).toContain("*Pedido para Verdulería G&P*");
   expect(texto).toContain("• 0,5 kg × Cereza: $6.000");
   expect(texto).toContain("• 1 kg × Tomate grande: $2.500");
   expect(texto).toContain("• 3 × Choclo Santa Fe: $7.500");

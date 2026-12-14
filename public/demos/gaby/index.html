@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#2f6b2a">
-<title>Tu Frutería · Pedidos (ejemplo con tus fotos)</title>
+<title>Verdulería G&amp;P · Pedidos (ejemplo con tus fotos)</title>
 <meta name="description" content="Ejemplo de catálogo de pedidos por WhatsApp para una frutería y verdulería.">
 <style>
 :root{--verde:#2f6b2a;--verde2:#245320;--am:#f4a62a;--am-suave:#eef4e4;--fondo:#fbf8f1;--carta:#fff;--tinta:#1d1a14;--gris:#5f5a50;--linea:#e6e0cf;--ok:#1f8a4c;--rojo:#b3261e}
@@ -97,8 +97,8 @@ summary{cursor:pointer;color:var(--verde);font-weight:650;padding:6px 0}
 <div class="muestra">Ejemplo armado por Figuriz con tus fotos y tus precios</div>
 <header class="top"><div class="ancho">
   <div class="marca">
-    <div class="logo logo-t" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 15c-4-3-12-3-14 5-2 9 4 20 9 21 2 .4 3-1 5-1s3 1.4 5 1c5-1 11-12 9-21-2-8-10-8-14-5Z" fill="#e2502c"/><path d="M24 16c0-4 1-7 3-9" stroke="#5a3a1a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M26 10c3-4 9-4 11-2-2 4-7 5-11 2Z" fill="#2f6b2a"/></svg></div>
-    <div><h1>Tu Frutería</h1><p>Frutas y verduras frescas todos los días</p></div>
+    <img class="logo" src="/demos/gaby/local.webp" alt="Frente de la Verdulería G&amp;P" width="76" height="76">
+    <div><h1>Verdulería G&amp;P</h1><p>Frutas y verduras frescas todos los días</p></div>
   </div>
   <ul class="datos">
     <li><b>Necochea</b></li>
@@ -256,7 +256,7 @@ function armar(){
   $('lineas').innerHTML=ls.map(l=>`<div class="linea"><span>${cuanto(l.it,l.q)} × ${esc(l.it.n)}</span><span>${peso(l.sub)}</span></div>`).join('');
   $('tot2').textContent=peso(tot);
   const nom=$('nom').value.trim(),dir=$('dir').value.trim(),nota=$('nota').value.trim();
-  let t='*PEDIDO DE PRUEBA* (ejemplo del catálogo)\n\n*Pedido para Tu Frutería*\n';
+  let t='*PEDIDO DE PRUEBA* (ejemplo del catálogo)\n\n*Pedido para Verdulería G&P*\n';
   t+=ls.map(l=>`• ${cuanto(l.it,l.q)} × ${l.it.n}: ${peso(l.sub)}`).join('\n');
   t+=`\n*${hayKg?'Total aproximado':'Total'}: ${peso(tot)}*\n\n`;
   t+=`Para: ${$('cuando').value}\n`;
