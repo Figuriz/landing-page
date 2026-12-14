@@ -13,9 +13,12 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/demos/chicken-home");
 });
 
-test("Están los combos y los productos, con stock y sin stock", async ({ page }) => {
+test("Están los combos y los productos, sin mostrar cuánto queda", async ({ page }) => {
   await expect(page.locator(".prod")).toHaveCount(10);
-  await expect(prod(page, "Combo Familiar").locator(".stock")).toHaveText("Quedan 8");
+  // No se muestra cuánto queda, solo "Sin stock" cuando no hay.
+  await expect(page.getByText(/Quedan/)).toHaveCount(0);
+  await expect(prod(page, "Combo Familiar").locator(".stock")).toHaveCount(0);
+  await expect(prod(page, "Combo Freezer").locator(".stock")).toHaveText("Sin stock");
   await expect(prod(page, "Combo Freezer").getByRole("button", { name: "Combo Freezer sin stock" })).toBeDisabled();
 });
 
