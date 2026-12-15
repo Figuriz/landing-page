@@ -51,7 +51,12 @@ test("Tocar Helados muestra solo los helados, y #helados abre directo ahí", asy
   await expect(page.getByRole("button", { name: /Helados/ }).first()).toHaveAttribute("aria-pressed", "true");
   await expect(page).toHaveURL(/#helados$/);
   await expect(prod(page, "Muzzarella")).toHaveCount(0);
-  expect(await page.locator("#lista .prod").count()).toBeGreaterThan(0);
+  // Los 23 helados de las fotos de Narella, cada uno con su foto y su precio.
+  await expect(page.locator("#lista .prod")).toHaveCount(23);
+  await expect(page.locator("#lista .prod img.foto")).toHaveCount(23);
+  await expect(prod(page, "Conocrem dulce de leche").locator(".p")).toHaveText("$2.200");
+  await expect(prod(page, "Torta Queen frutilla americana").locator(".p")).toHaveText("$20.000");
+  await expect(prod(page, "Pura Fruta").locator(".p")).toHaveText("$400");
   for (const foto of await page.locator("#lista img.foto").all()) {
     await foto.scrollIntoViewIfNeeded();
     expect(await foto.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);

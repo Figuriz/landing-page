@@ -103,7 +103,7 @@ summary{cursor:pointer;color:var(--marca);font-weight:650;padding:6px 0}
 <header class="top"><div class="ancho">
   <div class="marca">
     <img class="logo" src="/demos/pizzas-nanu-villa-de-mayo/logo.webp" width="64" height="64" alt="Logo de Pizzas NaNu">
-    <div><h1>Pizzas NaNu</h1><p>Pizzería y heladería · Amenábar 5258, Villa de Mayo</p></div>
+    <div><h1>Pizzas NaNu</h1><p>Pizzería y helados · Amenábar 5258, Villa de Mayo</p></div>
   </div>
   <ul class="datos">
     <li><b>Delivery</b> o <b>retiro</b> frente a la plaza Martín Figueroa</li>
@@ -195,7 +195,25 @@ const GRUPOS=[
    ['Docena de empanadas',26000,'Escribí los gustos en Aclaraciones'],['Media docena de empanadas',14000,'Escribí los gustos en Aclaraciones'],
    ['Empanada (unidad)',3500,'Escribí los gustos en Aclaraciones']]]
  ]},
- {id:'helados',titulo:'Helados',sub:'Palitos, bombones y cucuruchos',foto:'helado-portada',buscar:'Buscar helado',cats:[]}
+ {id:'helados',titulo:'Helados',sub:'Palitos, bombones, cucuruchos y potes',foto:'helado-03',buscar:'Buscar: bombón, cucurucho, torta',cats:[
+  ['Bombones y palitos de crema','',[
+   ['Paletón XXL',1700,'','helado-01'],['Paletón Dubai',1700,'','helado-02'],['Cañón',1700,'','helado-04'],
+   ['Sombrero Loco',1400,'Frutilla y vainilla','helado-03'],['Paletas bombón Frycrem',1200,'','helado-05'],
+   ['Palitón',1000,'','helado-06'],['Palitón verde',1000,'','helado-18']]],
+  ['Cucuruchos','',[
+   ['Conocrem dulce de leche',2200,'','helado-07'],['Conocrem clásico',2200,'','helado-16']]],
+  ['Palitos de agua','',[
+   ['Super',700,'','helado-17'],['Acapulco',800,'','helado-23'],['Torpedo',800,'','helado-22'],
+   ['Paletas de agua Frycrem',500,'Frutilla, ananá, melón, naranja o limón','helado-21'],['Pura Fruta',400,'','helado-20']]],
+  ['Potes y vasitos','',[
+   ['Frutichips 250 cc',1500,'Frutilla a la crema con chips de chocolate','helado-08'],['Chocochips 250 cc',1500,'Con dulce de leche','helado-09'],
+   ['Banana split 250 cc',1500,'','helado-10'],['Mentachoc 250 cc',1500,'','helado-19'],['Copa Frycrem',2000,'','helado-11'],
+   ['Cremmy 1 litro',4600,'Dulce de leche, chocolate y frutilla a la crema','helado-14'],
+   ['Cremmy 3 litros',12000,'Frutilla a la crema, banana split, chocolate y dulce de leche','helado-15']]],
+  ['Tortas heladas','12 porciones.',[
+   ['Torta Queen vainilla y chocolate',20000,'Con granas de chocolate, merengue y dulce de leche','helado-12'],
+   ['Torta Queen frutilla americana',20000,'Con pulpa de frutilla y base de pionono','helado-13']]]
+ ]}
 ];
 const $=(id)=>document.getElementById(id);
 const peso=(n)=>'$'+Math.round(n).toLocaleString('es-AR');
