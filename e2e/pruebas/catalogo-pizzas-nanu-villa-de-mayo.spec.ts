@@ -32,7 +32,7 @@ test("Arranca en Pizzas con toda la carta de las placas", async ({ page }) => {
 
 test("Las pizzas vistosas llevan foto y todas las fotos cargan", async ({ page }) => {
   await page.goto(URL);
-  for (const n of ["Pizza NaNu", "Pizza 4x4", "Peperoni", "Cochina", "Bacon", "Salchipapa", "Fugazzeta rellena completa", "Criolla simple", "Jamón crudo, rúcula y parmesano", "Docena de empanadas"]) {
+  for (const n of ["Pizza NaNu", "Pizza 4x4", "Peperoni", "Cochina", "Bacon", "Salchipapa", "Fugazzeta rellena completa", "Criolla simple", "Jamón crudo, rúcula y parmesano", "Docena de empanadas", "Jamón y morrón"]) {
     await expect(prod(page, n).locator("img.foto")).toHaveAttribute("alt", n);
   }
   const fotos = page.locator("img.foto, .grupo img, img.logo");
