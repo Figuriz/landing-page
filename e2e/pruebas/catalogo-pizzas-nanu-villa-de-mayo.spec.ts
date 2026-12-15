@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 // Ejemplo para Pizzas NaNu de Villa de Mayo (/demos/pizzas-nanu-villa-de-mayo): la carta de las placas de Narella,
-// con fotos en las pizzas más vistosas, y arriba la elección Pizzas / Helados en un solo link (#helados abre los helados).
+// con las fotos de pizzas que mandó por WhatsApp, y arriba la elección Pizzas / Helados en un solo link (#helados abre los helados).
 // El pedido puede llevar pizzas y helados juntos y sale por WhatsApp al 11 6553-4476. Corre en celular, tablet y PC.
 
 const URL = "/demos/pizzas-nanu-villa-de-mayo";
@@ -32,7 +32,7 @@ test("Arranca en Pizzas con toda la carta de las placas", async ({ page }) => {
 
 test("Las pizzas vistosas llevan foto y todas las fotos cargan", async ({ page }) => {
   await page.goto(URL);
-  for (const n of ["Pizza NaNu", "Pizza 4x4", "Peperoni", "Cochina", "Bacon", "Salchipapa", "Fugazzeta rellena completa", "Criolla simple"]) {
+  for (const n of ["Pizza NaNu", "Pizza 4x4", "Peperoni", "Cochina", "Bacon", "Salchipapa", "Fugazzeta rellena completa", "Criolla simple", "Jamón crudo, rúcula y parmesano", "Docena de empanadas"]) {
     await expect(prod(page, n).locator("img.foto")).toHaveAttribute("alt", n);
   }
   const fotos = page.locator("img.foto, .grupo img, img.logo");

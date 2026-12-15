@@ -159,40 +159,40 @@ summary{cursor:pointer;color:var(--marca);font-weight:650;padding:6px 0}
 
 <script>
 // Ejemplo para Pizzas NaNu de Villa de Mayo (Narella, hija de Paola de Pizzas NaNu Quequén).
-// Carta y precios de las 13 placas que mandó el 15/12/2026; fotos de pizzas recortadas de esas placas.
+// Carta y precios de las 13 placas que mandó el 15/12/2026; fotos de pizzas: las que mandó por WhatsApp (foto-pizza-NN) y, donde no hay, recortadas de las placas.
 // Arriba el cliente elige Pizzas o Helados (decisión de Santiago: un solo link). #helados abre directo los helados.
 // Los pedidos van al WhatsApp de los flyers, 11 6553-4476. El costo del envío no lo pasó todavía.
 const WA='5491165534476';
 const FOTOS='/demos/pizzas-nanu-villa-de-mayo/fotos/';
 // Cada producto: [nombre, precio, detalle, foto (sin .webp)].
 const GRUPOS=[
- {id:'pizzas',titulo:'Pizzas',sub:'Pizzas, fugazzeta y empanadas',foto:'pizza-nanu',buscar:'Buscar: napolitana, roquefort, cochina',cats:[
+ {id:'pizzas',titulo:'Pizzas',sub:'Pizzas, fugazzeta y empanadas',foto:'foto-pizza-10',buscar:'Buscar: napolitana, roquefort, cochina',cats:[
   ['Las de la casa','Las que más salen.',[
-   ['Pizza NaNu',25000,'La pizza de la casa','pizza-nanu'],
-   ['Pizza 4x4',21000,'Elegís 4 gustos: escribilos en Aclaraciones','pizza-4x4'],
+   ['Pizza NaNu',25000,'La pizza de la casa','foto-pizza-10'],
+   ['Pizza 4x4',21000,'Elegís 4 gustos: escribilos en Aclaraciones','foto-pizza-06'],
    ['Peperoni',18000,'Clásica, sabrosa y siempre la elegida','pizza-peperoni'],
    ['Cochina',23000,'Salsa, muzzarella, papas fritas y huevo frito','pizza-cochina'],
-   ['Bacon',23000,'Salsa, muzzarella, papas fritas, panceta, cheddar y cebolla de verdeo','pizza-bacon'],
-   ['Salchipapa',23000,'Salsa, muzzarella, papas fritas y salchichas','pizza-salchipapa']]],
+   ['Bacon',23000,'Salsa, muzzarella, papas fritas, panceta, cheddar y cebolla de verdeo','foto-pizza-15'],
+   ['Salchipapa',23000,'Salsa, muzzarella, papas fritas y salchichas','foto-pizza-18']]],
   ['Fugazzeta rellena','De jamón y muzza.',[
-   ['Fugazzeta rellena completa',31000,'','pizza-fugazzeta'],['Fugazzeta rellena, media',17000],['Fugazzeta rellena, porción',5500]]],
+   ['Fugazzeta rellena completa',31000,'','foto-pizza-09'],['Fugazzeta rellena, media',17000,'','pizza-fugazzeta'],['Fugazzeta rellena, porción',5500,'','foto-pizza-08']]],
   ['Muzzarella','',[
    ['Muzzarella',16000],['Muzzarella y longaniza',18000],['Muzzarella y salchichas',18000],['Muzzarella y morrón',18000],
    ['Muzzarella y roquefort',19000],['Muzzarella y choclo',18000],['Muzzarella y tomate',17000],['Muzzarella y huevo',17000],
    ['Muzzarella y champiñón',19000],['Muzzarella y anchoas',17000],['Muzzarella y provolone',19000],['Muzzarella y provenzal',17000],
    ['Salsa y anchoas',16000],['Muzzarella, roquefort y tomate',21000],['Muzzarella, longaniza y tomate',21000]]],
   ['Jamón y más','',[
-   ['Jamón',18000],['Jamón y morrón',19000],['Jamón y tomate',19000],['Jamón y huevo',19000],['Jamón y choclo',19000],
+   ['Jamón',18000],['Jamón y morrón',19000],['Jamón y tomate',19000,'','foto-pizza-22'],['Jamón y huevo',19000],['Jamón y choclo',19000],
    ['Jamón y roquefort',22000],['Jamón y champiñón',21000],['Jamón y palmitos',23000],['Jamón y ananá',23000],
-   ['Panceta y cheddar',21000],['Panceta y champiñón',21000],['4 quesos',24000],['Jamón, tomate y roquefort',23000],
-   ['Jamón crudo, rúcula y parmesano',25000],['Jamón, tomate y huevo',23000],['Jamón, tomate y provolone',23000]]],
+   ['Panceta y cheddar',21000,'','foto-pizza-24'],['Panceta y champiñón',21000],['4 quesos',24000],['Jamón, tomate y roquefort',23000],
+   ['Jamón crudo, rúcula y parmesano',25000,'','foto-pizza-04'],['Jamón, tomate y huevo',23000],['Jamón, tomate y provolone',23000]]],
   ['Gustos nuevos','',[
-   ['Criolla simple',21000,'Cebolla, tomate y morrón','pizza-criolla'],['Criolla con huevo',23000,'Cebolla, tomate, morrón y huevo frito','pizza-criolla-huevo'],
+   ['Criolla simple',21000,'Cebolla, tomate y morrón','foto-pizza-12'],['Criolla con huevo',23000,'Cebolla, tomate, morrón y huevo frito','foto-pizza-11'],
    ['Verdura',23000],['Champiñones y provenzal',20000],['Muzzarella y verdeo',17000],['Muzzarella y jamón crudo',19000],
    ['Rúcula y parmesano',20000],['Panceta y huevo',21000],['Panceta y albahaca',20000],['Panceta, morrón y huevo',22000],
-   ['Panceta y huevo frito',23000],['Panceta y ají',21000]]],
+   ['Panceta y huevo frito',23000,'','foto-pizza-07'],['Panceta y ají',21000]]],
   ['Empanadas','Carne, cheeseburger, pollo, pollo al champiñón, pollo al verdeo, verdura, capresse, choclo, jamón y queso, muzzarella y roquefort, 4 quesos, muzzarella y cebolla.',[
-   ['Docena de empanadas',26000,'Escribí los gustos en Aclaraciones'],['Media docena de empanadas',14000,'Escribí los gustos en Aclaraciones'],
+   ['Docena de empanadas',26000,'Escribí los gustos en Aclaraciones','foto-pizza-01'],['Media docena de empanadas',14000,'Escribí los gustos en Aclaraciones'],
    ['Empanada (unidad)',3500,'Escribí los gustos en Aclaraciones']]]
  ]},
  {id:'helados',titulo:'Helados',sub:'Palitos, bombones, cucuruchos y potes',foto:'helado-03',buscar:'Buscar: bombón, cucurucho, torta',cats:[
