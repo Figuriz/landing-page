@@ -11,10 +11,10 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/demos/pizzas-nanu");
 });
 
-test("Está toda la carta: 16 simples, 19 especiales y 5 de la casa", async ({ page }) => {
+test("Está toda la carta: 16 simples, 19 especiales y 4 de la casa (la 4x4 se arma aparte)", async ({ page }) => {
   await expect(page.locator("#pizzas-simples .prod")).toHaveCount(16);
   await expect(page.locator("#pizzas-especiales .prod")).toHaveCount(19);
-  await expect(page.locator("#de-la-casa .prod")).toHaveCount(5);
+  await expect(page.locator("#de-la-casa .prod")).toHaveCount(4);
   await expect(prod(page, "Muzzarella").locator(".p")).toHaveText("$20.000");
 });
 
@@ -73,6 +73,27 @@ test("Las zonas lejanas muestran sus calles y la zona playa suma $7.000", async 
   expect(texto).toContain("• Envío a Necochea, zona playa: $7.000");
 });
 
+test("La pizza 4x4 se arma con 4 gustos, cuesta $25.000 y llega con los gustos en el WhatsApp", async ({ page }) => {
+  await page.locator("#c1").selectOption("Muzzarella");
+  await page.locator("#c2").selectOption("Napolitana");
+  await page.locator("#c3").selectOption("Jamón y morrón");
+  await page.locator("#c4").selectOption("4 quesos");
+  await expect(page.locator("#pizza-4x4 .p")).toHaveText("$25.000");
+  // Paola (14/12): la fugazzeta es rellena, otro tipo de pizza, y no entra en la 4x4. Solo simples y especiales.
+  await expect(page.locator("#c1 option")).toHaveCount(35);
+  for (const no of [/rellena/i, /fugazz/i, /4x4/i, /Pizza NaNu/]) await expect(page.locator("#c1 option").filter({ hasText: no })).toHaveCount(0);
+  await page.locator("#c4Agr").click();
+  await expect(page.locator("#cant")).toHaveText("Ver pedido (1)");
+  await page.locator("#ver").click();
+  await expect(page.locator("#tot2")).toHaveText("$25.000");
+  await page.locator("#nom").fill("Ana");
+  const texto = decodeURIComponent(((await page.locator("#enviar").getAttribute("href")) ?? "").split("?text=")[1]);
+  expect(texto).toContain("• 1 × Pizza 4x4: Muzzarella, Napolitana, Jamón y morrón y 4 quesos: $25.000");
+  // También se puede sacar desde el pedido.
+  await page.locator("#lineas").getByRole("button", { name: /Quitar una Pizza 4x4/ }).click();
+  await expect(page.locator("#cant")).toHaveText("Tocá Agregar para armar tu pedido");
+});
+
 test("Una mitad y mitad se puede quitar desde el pedido", async ({ page }) => {
   await page.locator("#mmAgr").click();
   await prod(page, "Jamón").getByRole("button", { name: "Agregar" }).click();
@@ -89,4 +110,10 @@ test("El buscador encuentra por gusto y el pedido sigue al recargar", async ({ p
   await prod(page, "Pizza NaNu").getByRole("button", { name: "Agregar" }).click();
   await page.reload();
   await expect(page.locator("#cant")).toHaveText("Ver pedido (1)");
+});
+
+test("Muestra el logo de Pizzas NaNu que mandó Paola", async ({ page }) => {
+  const logo = page.getByRole("img", { name: "Logo de Pizzas NaNu" });
+  await expect(logo).toBeVisible();
+  expect(await logo.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
 });

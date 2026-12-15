@@ -92,7 +92,7 @@ summary{cursor:pointer;color:var(--verde);font-weight:650;padding:6px 0}
 <div class="muestra">Ejemplo armado por Figuriz con la carta de Pizzas NaNu</div>
 <header class="top"><div class="ancho">
   <div class="marca">
-    <div class="logo ini" role="img" aria-label="Logo de Pizzas NaNu"><small>PIZZA</small><span>NANU</span></div>
+    <img class="logo" src="/demos/pizzas-nanu/logo.webp" width="64" height="64" alt="Logo de Pizzas NaNu">
     <div><h1>Pizzas NaNu</h1><p>Pizzería · 502 y 523, Quequén</p></div>
   </div>
   <ul class="datos">
@@ -172,7 +172,6 @@ const DATA=[
   ['Panceta y huevo frito',29000],['Panceta y albahaca',28000]]],
  ['De la casa','',[
   ['Pizza NaNu',28000,'La pizza de la casa: jamón, morrón, huevo y aceitunas'],
-  ['Pizza 4x4',25000,'Combinás 4 gustos: anotalos en aclaraciones'],
   ['Pizza rellena entera',40000],['Pizza rellena, media',20000],['Pizza rellena, porción',5000]]]
 ];
 const $=(id)=>document.getElementById(id);
@@ -184,13 +183,15 @@ const items={};DATA.forEach(([cat,sub,ps])=>ps.forEach(([n,p,d])=>{items[slug(n)
 const gustos=DATA.slice(0,2).flatMap(([,,ps])=>ps.map(([n,p])=>({n,p})));
 // Precio de media pizza: la mitad de la entera más el recargo, redondeado a mil para arriba.
 const media=(p)=>Math.ceil((p/2+500)/1000)*1000;
-// Las mitad y mitad se guardan como "mm:<gusto1>|<gusto2>".
+// Las mitad y mitad se guardan como "mm:<gusto1>|<gusto2>" y las 4x4 como "4x4:<g1>|<g2>|<g3>|<g4>".
+// La 4x4 (pedido de Paola, 14/12) cuesta siempre $25.000 y se arma con 4 gustos de simples y especiales.
+const P4X4=25000;
 let cant={},filtro='';
-const itemDe=(k)=>{if(items[k])return items[k];if(!k.startsWith('mm:'))return null;const [a,b]=k.slice(3).split('|').map(n=>gustos.find(g=>g.n===n));if(!a||!b)return null;return {n:`Mitad ${a.n} / mitad ${b.n}`,p:media(a.p)+media(b.p)}};
+const itemDe=(k)=>{if(items[k])return items[k];if(k.startsWith('4x4:')){const gs=k.slice(4).split('|');if(gs.length!==4||!gs.every(n=>gustos.some(g=>g.n===n)))return null;return {n:`Pizza 4x4: ${gs.slice(0,3).join(', ')} y ${gs[3]}`,p:P4X4}}if(!k.startsWith('mm:'))return null;const [a,b]=k.slice(3).split('|').map(n=>gustos.find(g=>g.n===n));if(!a||!b)return null;return {n:`Mitad ${a.n} / mitad ${b.n}`,p:media(a.p)+media(b.p)}};
 try{const g=JSON.parse(localStorage.getItem('nanu-pedido')||'{}');for(const k in g)if(itemDe(k)&&Number.isInteger(g[k])&&g[k]>0&&g[k]<100)cant[k]=g[k]}catch(e){}
 const guardar=()=>{try{localStorage.setItem('nanu-pedido',JSON.stringify(cant))}catch(e){}};
 
-$('cats').innerHTML=['Mitad y mitad',...DATA.map(([c])=>c)].map(c=>`<a href="#${slug(c)}">${esc(c)}</a>`).join('');
+$('cats').innerHTML=['Mitad y mitad','Pizza 4x4',...DATA.map(([c])=>c)].map(c=>`<a href="#${slug(c)}">${esc(c)}</a>`).join('');
 
 function boton(k){const q=cant[k]||0;
   return q?`<div class="cantidad"><button type="button" data-k="${k}" data-d="-1" aria-label="Quitar uno">−</button><b>${q}</b><button type="button" data-k="${k}" data-d="1" aria-label="Sumar uno">+</button></div>`
@@ -201,7 +202,10 @@ function render(){
   if(!f)html+=`<section id="mitad-y-mitad"><h2>Mitad y mitad</h2><p class="sub">Elegí un gusto para cada mitad. Cada mitad se cobra aparte y se suman.</p><div class="mm">
     <label for="m1">Primera mitad</label><select class="campo" id="m1">${opciones}</select>
     <label for="m2">Segunda mitad</label><select class="campo" id="m2">${opciones}</select>
-    <div class="fila"><span class="p" id="mmp"></span><button class="agr" type="button" id="mmAgr">Agregar</button></div></div></section>`;
+    <div class="fila"><span class="p" id="mmp"></span><button class="agr" type="button" id="mmAgr">Agregar</button></div></div></section>
+    <section id="pizza-4x4"><h2>Pizza 4x4</h2><p class="sub">Una pizza con 4 gustos, uno por cuarto. Elegilos de las simples y las especiales.</p><div class="mm">
+    ${[1,2,3,4].map(i=>`<label for="c${i}">Gusto ${i}</label><select class="campo" id="c${i}">${opciones}</select>`).join('')}
+    <div class="fila"><span class="p">${peso(P4X4)}</span><button class="agr" type="button" id="c4Agr">Agregar</button></div></div></section>`;
   DATA.forEach(([cat,subt,ps])=>{
     const vis=ps.filter(([n,,d])=>!f||sinAc(n+' '+(d||'')+' '+cat).includes(f));
     if(!vis.length)return;
@@ -211,6 +215,8 @@ function render(){
   $('lista').innerHTML=html||`<p class="vacio">No hay nada con "${esc(filtro)}". Probá con otra palabra.</p>`;
   if($('m1')){$('m2').selectedIndex=1;precioMM();$('m1').addEventListener('change',precioMM);$('m2').addEventListener('change',precioMM);
     $('mmAgr').addEventListener('click',()=>{const k='mm:'+$('m1').value+'|'+$('m2').value;cant[k]=(cant[k]||0)+1;guardar();resumen();$('mmAgr').textContent='¡Agregada!';setTimeout(()=>{if($('mmAgr'))$('mmAgr').textContent='Agregar'},1200)})}
+  if($('c1')){[2,3,4].forEach(i=>$('c'+i).selectedIndex=i-1);
+    $('c4Agr').addEventListener('click',()=>{const k='4x4:'+[1,2,3,4].map(i=>$('c'+i).value).join('|');cant[k]=(cant[k]||0)+1;guardar();resumen();$('c4Agr').textContent='¡Agregada!';setTimeout(()=>{if($('c4Agr'))$('c4Agr').textContent='Agregar'},1200)})}
 }
 function precioMM(){const a=gustos.find(g=>g.n===$('m1').value),b=gustos.find(g=>g.n===$('m2').value);$('mmp').textContent=peso(media(a.p)+media(b.p))}
 function lineas(){return Object.entries(cant).filter(([k,q])=>q>0&&itemDe(k)).map(([k,q])=>{const it=itemDe(k);return {k,q,it,sub:it.p*q}})}
@@ -227,7 +233,9 @@ function armar(){
   const ls=lineas(),sub=ls.reduce((a,l)=>a+l.sub,0),ent=val('ent'),env=ENVIO[ent]||0,envio=ent!=='retiro';
   $('dirBox').hidden=!envio;$('avisoRet').hidden=envio;$('avisoKg').hidden=true;
   $('totTxt').textContent='Total';
-  $('lineas').innerHTML=ls.map(l=>`<div class="linea"><span>${l.q} × ${esc(l.it.n)}${l.k.startsWith('mm:')?` <button class="quitar" type="button" data-q="${esc(l.k)}" aria-label="Quitar una ${esc(l.it.n)}">Quitar</button>`:''}</span><span>${peso(l.sub)}</span></div>`).join('')+(envio?`<div class="linea"><span>${esc(ENVIO_TXT[ent])}</span><span>${peso(env)}</span></div>`:'');
+  // Solo se reescribe si cambió: si no, el "change" del nombre al tocar Quitar borraba el botón antes del clic.
+  const lh=ls.map(l=>`<div class="linea"><span>${l.q} × ${esc(l.it.n)}${l.k.includes(':')?` <button class="quitar" type="button" data-q="${esc(l.k)}" aria-label="Quitar una ${esc(l.it.n)}">Quitar</button>`:''}</span><span>${peso(l.sub)}</span></div>`).join('')+(envio?`<div class="linea"><span>${esc(ENVIO_TXT[ent])}</span><span>${peso(env)}</span></div>`:'');
+  if($('lineas').innerHTML!==lh)$('lineas').innerHTML=lh;
   const tot=sub+env;$('tot2').textContent=peso(tot);
   const nom=$('nom').value.trim(),dir=$('dir').value.trim(),nota=$('nota').value.trim();
   let t='*PEDIDO DE PRUEBA* (ejemplo del catálogo)\n\n*Pedido para Pizzas NaNu*\n';
@@ -252,7 +260,7 @@ $('lista').addEventListener('click',(e)=>{const b=e.target.closest('button[data-
   guardar();const caja=document.querySelector(`[data-b="${k}"]`);caja.innerHTML=boton(k);
   const f=caja.querySelector(d>0?'button[data-d="1"]':'button');if(f)f.focus();
   resumen();});
-// En la hoja del pedido también se pueden sacar las mitad y mitad.
+// En la hoja del pedido también se pueden sacar las mitad y mitad y las 4x4.
 $('lineas').addEventListener('click',(e)=>{const b=e.target.closest('button[data-q]');if(!b)return;const k=b.dataset.q;if(cant[k]>1)cant[k]--;else delete cant[k];guardar();resumen();});
 $('buscar').addEventListener('input',(e)=>{filtro=e.target.value;render();});
 $('ver').addEventListener('click',abrir);
