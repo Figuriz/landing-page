@@ -1,0 +1,78 @@
+import { expect, test, type Page } from "@playwright/test";
+
+// Ejemplo del catálogo para Pizzas NaNu, de Quequén (/demos/pizzas-nanu): la carta que mandó la dueña, mitad y mitad
+// (cada mitad se cobra aparte y se suman) y envío por zona. El botón abre el WhatsApp de la pizzería con todo escrito.
+// Corre en celular, tablet y PC.
+
+const prod = (page: Page, nombre: string) =>
+  page.locator(".prod").filter({ has: page.locator(".n").getByText(nombre, { exact: true }) });
+
+test.beforeEach(async ({ page }) => {
+  await page.goto("/demos/pizzas-nanu");
+});
+
+test("Está toda la carta: 16 simples, 19 especiales y 5 de la casa", async ({ page }) => {
+  await expect(page.locator("#pizzas-simples .prod")).toHaveCount(16);
+  await expect(page.locator("#pizzas-especiales .prod")).toHaveCount(19);
+  await expect(page.locator("#de-la-casa .prod")).toHaveCount(5);
+  await expect(prod(page, "Muzzarella").locator(".p")).toHaveText("$20.000");
+});
+
+test("La mitad y mitad suma el precio de cada mitad", async ({ page }) => {
+  await page.locator("#m1").selectOption("Muzzarella");
+  await page.locator("#m2").selectOption("Muzzarella y longaniza");
+  // Muzzarella entera $20.000 → mitad $11.000; longaniza $21.000 → mitad $11.000.
+  await expect(page.locator("#mmp")).toHaveText("$22.000");
+  await page.locator("#mmAgr").click();
+  await expect(page.locator("#cant")).toHaveText("Ver pedido (1)");
+});
+
+test("Arma un pedido con envío a Necochea y lo manda por WhatsApp a Pizzas NaNu", async ({ page }) => {
+  await prod(page, "Napolitana").getByRole("button", { name: "Agregar" }).click();
+  await page.locator("#m1").selectOption("Jamón");
+  await page.locator("#m2").selectOption("4 quesos");
+  await page.locator("#mmAgr").click();
+
+  await page.locator("#ver").click();
+  await expect(page.locator("#hoja")).toBeVisible();
+  // Napolitana 25.000 + (mitad jamón 12.000 + mitad 4 quesos 16.000)
+  await expect(page.locator("#tot2")).toHaveText("$53.000");
+
+  await page.getByLabel("Envío a Necochea · $5.000").check();
+  const enviar = page.locator("#enviar");
+  await expect(page.locator("#falta")).toHaveText("Falta la dirección.");
+  await page.locator("#dir").fill("Calle 64 nº 2800");
+  await expect(page.locator("#falta")).toHaveText("Falta tu nombre y apellido.");
+  await page.locator("#nom").fill("Carla Gómez");
+  await expect(page.locator("#tot2")).toHaveText("$58.000");
+
+  await expect(enviar).toHaveAttribute("aria-disabled", "false");
+  const href = (await enviar.getAttribute("href")) ?? "";
+  expect(href.startsWith("https://wa.me/5492262616532?text=")).toBe(true);
+  const texto = decodeURIComponent(href.split("?text=")[1]);
+  expect(texto).toContain("*PEDIDO DE PRUEBA*");
+  expect(texto).toContain("*Pedido para Pizzas NaNu*");
+  expect(texto).toContain("• 1 × Napolitana: $25.000");
+  expect(texto).toContain("• 1 × Mitad Jamón / mitad 4 quesos: $28.000");
+  expect(texto).toContain("• Envío a Necochea: $5.000");
+  expect(texto).toContain("*Total: $58.000*");
+  expect(texto).toContain("Dirección: Calle 64 nº 2800");
+});
+
+test("Una mitad y mitad se puede quitar desde el pedido", async ({ page }) => {
+  await page.locator("#mmAgr").click();
+  await prod(page, "Jamón").getByRole("button", { name: "Agregar" }).click();
+  await page.locator("#ver").click();
+  await page.locator("#lineas").getByRole("button", { name: /Quitar una Mitad/ }).click();
+  await expect(page.locator("#cant")).toHaveText("Ver pedido (1)");
+  await expect(page.locator("#tot2")).toHaveText("$23.000");
+});
+
+test("El buscador encuentra por gusto y el pedido sigue al recargar", async ({ page }) => {
+  await page.locator("#buscar").fill("roquefort");
+  await expect(page.locator(".prod")).toHaveCount(3);
+  await page.locator("#buscar").fill("");
+  await prod(page, "Pizza NaNu").getByRole("button", { name: "Agregar" }).click();
+  await page.reload();
+  await expect(page.locator("#cant")).toHaveText("Ver pedido (1)");
+});
