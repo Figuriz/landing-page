@@ -106,7 +106,7 @@ summary{cursor:pointer;color:var(--marca);font-weight:650;padding:6px 0}
     <div><h1>Pizzas NaNu</h1><p>Pizzería y helados · Amenábar 5258, Villa de Mayo</p></div>
   </div>
   <ul class="datos">
-    <li><b>Delivery</b> o <b>retiro</b> frente a la plaza Martín Figueroa</li>
+    <li><b>Delivery</b> de $2.000 a $4.000 según la distancia, o <b>retiro</b> frente a la plaza Martín Figueroa</li>
     <li>Lunes a jueves 19 a 23 · viernes a domingo 19 a 24</li>
   </ul>
 </div></header>
@@ -134,7 +134,7 @@ summary{cursor:pointer;color:var(--marca);font-weight:650;padding:6px 0}
         <label><input type="radio" name="ent" value="envio" checked> Delivery</label>
         <label><input type="radio" name="ent" value="retiro"> Retiro en el local</label>
       </div>
-      <p class="aviso" id="avisoEnv">El costo del envío te lo confirma la pizzería por WhatsApp.</p>
+      <p class="aviso" id="avisoEnv">El envío va de $2.000 a $4.000 según la distancia; te lo confirma la pizzería por WhatsApp.</p>
       <p class="aviso" id="avisoRet" hidden>Se retira en Amenábar 5258, frente a la plaza Martín Figueroa.</p>
       <div id="dirBox">
         <label class="t" for="dir">Dirección</label>
@@ -161,7 +161,7 @@ summary{cursor:pointer;color:var(--marca);font-weight:650;padding:6px 0}
 // Ejemplo para Pizzas NaNu de Villa de Mayo (Narella, hija de Paola de Pizzas NaNu Quequén).
 // Carta y precios de las 13 placas que mandó el 15/12/2026; fotos de pizzas: las que mandó por WhatsApp (foto-pizza-NN) y, donde no hay, recortadas de las placas.
 // Arriba el cliente elige Pizzas o Helados (decisión de Santiago: un solo link). #helados abre directo los helados.
-// Los pedidos van al WhatsApp de los flyers, 11 6553-4476. El costo del envío no lo pasó todavía.
+// Los pedidos van al WhatsApp de los flyers, 11 6553-4476. Envío (16:02): $2.000 alrededores, $3.000 a 5 min, $4.000 más lejos; va como texto porque el panel no tiene zonas.
 const WA='5491165534476';
 const FOTOS='/demos/pizzas-nanu-villa-de-mayo/fotos/';
 // Cada producto: [nombre, precio, detalle, foto (sin .webp)].
@@ -182,7 +182,7 @@ const GRUPOS=[
    ['Muzzarella y champiñón',19000],['Muzzarella y anchoas',17000],['Muzzarella y provolone',19000],['Muzzarella y provenzal',17000],
    ['Salsa y anchoas',16000],['Muzzarella, roquefort y tomate',21000],['Muzzarella, longaniza y tomate',21000]]],
   ['Jamón y más','',[
-   ['Jamón',18000],['Jamón y morrón',19000],['Jamón y tomate',19000,'','foto-pizza-22'],['Jamón y huevo',19000],['Jamón y choclo',19000],
+   ['Jamón',18000],['Jamón y morrón',19000,'','foto-pizza-25'],['Jamón y tomate',19000,'','foto-pizza-22'],['Jamón y huevo',19000],['Jamón y choclo',19000],
    ['Jamón y roquefort',22000],['Jamón y champiñón',21000],['Jamón y palmitos',23000],['Jamón y ananá',23000],
    ['Panceta y cheddar',21000,'','foto-pizza-24'],['Panceta y champiñón',21000],['4 quesos',24000],['Jamón, tomate y roquefort',23000],
    ['Jamón crudo, rúcula y parmesano',25000,'','foto-pizza-04'],['Jamón, tomate y huevo',23000],['Jamón, tomate y provolone',23000]]],
