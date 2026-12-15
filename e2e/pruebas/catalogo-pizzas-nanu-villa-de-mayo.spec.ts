@@ -87,6 +87,8 @@ test("Arma un pedido con pizza y helado y lo manda al WhatsApp de la pizzería",
   const pesos = "$" + total.toLocaleString("es-AR");
   await expect(page.locator("#tot2")).toHaveText(pesos + " + envío");
 
+  // Narella (15/12): el envío sale de $2.000 a $4.000 según la distancia y lo confirma por WhatsApp.
+  await expect(page.locator("#avisoEnv")).toHaveText("El envío va de $2.000 a $4.000 según la distancia; te lo confirma la pizzería por WhatsApp.");
   const enviar = page.locator("#enviar");
   await expect(page.locator("#falta")).toHaveText("Falta la dirección.");
   await page.locator("#dir").fill("Amenábar 5100");
