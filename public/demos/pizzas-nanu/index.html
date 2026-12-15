@@ -65,7 +65,7 @@ section h2+.grilla{margin-top:9px}
 .op{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .stock{font-size:12.5px;font-weight:700;color:var(--ok);margin-top:3px}.stock.no{color:var(--rojo)}.antes{font-weight:600;color:var(--gris);text-decoration:line-through;font-size:13px;margin-left:6px}
 .prod.agot{opacity:.6}
-.quitar{border:0;background:none;color:var(--verde);font-weight:700;text-decoration:underline;cursor:pointer;padding:4px 2px;font-size:13px}.op1{grid-template-columns:1fr}.mm{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:12px 14px;display:grid;gap:8px}.mm label{font-size:13px;font-weight:700;color:var(--gris)}.mm .fila{display:flex;align-items:center;justify-content:space-between;gap:10px}.mm .p{font-weight:800;font-size:17px}
+.quitar{border:0;background:none;color:var(--verde);font-weight:700;text-decoration:underline;cursor:pointer;padding:4px 2px;font-size:13px}.op1{grid-template-columns:1fr}.zona{display:block;font-size:13px;color:var(--gris);margin-top:2px}.mm{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:12px 14px;display:grid;gap:8px}.mm label{font-size:13px;font-weight:700;color:var(--gris)}.mm .fila{display:flex;align-items:center;justify-content:space-between;gap:10px}.mm .p{font-weight:800;font-size:17px}
 .op label{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #cfc9b8;border-radius:11px;padding:11px;font-size:15px;cursor:pointer;min-height:46px}
 input[type=radio]{accent-color:var(--verde);width:18px;height:18px;margin:0;flex:none}
 .aviso{font-size:13px;color:var(--gris);margin:8px 0 0}
@@ -124,8 +124,8 @@ summary{cursor:pointer;color:var(--verde);font-weight:650;padding:6px 0}
         <label><input type="radio" name="ent" value="retiro" checked> Retiro en el local</label>
         <label><input type="radio" name="ent" value="quequen"> Envío en Quequén · $3.500</label>
         <label><input type="radio" name="ent" value="necochea"> Envío a Necochea · $5.000</label>
-        <label><input type="radio" name="ent" value="playa"> Necochea, zona playa · $7.000</label>
-        <label><input type="radio" name="ent" value="hospital"> Necochea, zona hospital · $8.000</label>
+        <label><input type="radio" name="ent" value="playa"> <span>Necochea, zona playa · $7.000<small class="zona">Calle 75, entre 10 y 2</small></span></label>
+        <label><input type="radio" name="ent" value="hospital"> <span>Necochea, zona hospital · $8.000<small class="zona">De la calle 74 hasta la 106</small></span></label>
       </div>
       <p class="aviso" id="avisoRet">Se retira en 502 (1075) esquina 523, Quequén.</p>
       <div id="dirBox" hidden>
@@ -152,7 +152,7 @@ summary{cursor:pointer;color:var(--verde);font-weight:650;padding:6px 0}
 
 <script>
 // Ejemplo para Pizzas NaNu (502 y 523, Quequén). Carta y precios que mandó la dueña el 14/12/2026.
-// Envío: $3.500 Quequén, $5.000 Necochea, $7.000 Necochea zona playa, $8.000 Necochea zona hospital. Mitad y mitad: cada mitad cuesta
+// Envío: $3.500 Quequén, $5.000 Necochea, $7.000 Necochea zona playa (75 entre 10 y 2), $8.000 Necochea zona hospital (74 hasta 106). Mitad y mitad: cada mitad cuesta
 // la mitad de la entera más un recargo (muzzarella entera $20.000, mitad $11.000) y se suman las dos.
 const WA='5492262616532';
 const ENVIO={retiro:0,quequen:3500,necochea:5000,playa:7000,hospital:8000};
