@@ -59,9 +59,12 @@ test("Arma un pedido con envío a Necochea y lo manda por WhatsApp a Pizzas NaNu
   expect(texto).toContain("Dirección: Calle 64 nº 2800");
 });
 
-test("Envío a la zona playa de Necochea suma $7.000", async ({ page }) => {
+test("Las zonas lejanas muestran sus calles y la zona playa suma $7.000", async ({ page }) => {
   await prod(page, "Muzzarella").getByRole("button", { name: "Agregar" }).click();
   await page.locator("#ver").click();
+  // Al lado de cada zona lejana van las calles que pasó Paola, para que el cliente sepa cuál elegir.
+  await expect(page.locator("#hoja")).toContainText("Calle 75, entre 10 y 2");
+  await expect(page.locator("#hoja")).toContainText("De la calle 74 hasta la 106");
   await page.getByLabel("Necochea, zona playa · $7.000").check();
   await expect(page.locator("#tot2")).toHaveText("$27.000");
   await page.locator("#dir").fill("Av. 2 y 75");
