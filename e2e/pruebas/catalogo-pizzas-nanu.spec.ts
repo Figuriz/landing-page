@@ -111,3 +111,9 @@ test("El buscador encuentra por gusto y el pedido sigue al recargar", async ({ p
   await page.reload();
   await expect(page.locator("#cant")).toHaveText("Ver pedido (1)");
 });
+
+test("Muestra el logo de Pizzas NaNu que mandó Paola", async ({ page }) => {
+  const logo = page.getByRole("img", { name: "Logo de Pizzas NaNu" });
+  await expect(logo).toBeVisible();
+  expect(await logo.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+});
