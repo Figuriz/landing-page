@@ -79,6 +79,9 @@ test("La pizza 4x4 se arma con 4 gustos, cuesta $25.000 y llega con los gustos e
   await page.locator("#c3").selectOption("Jamón y morrón");
   await page.locator("#c4").selectOption("4 quesos");
   await expect(page.locator("#pizza-4x4 .p")).toHaveText("$25.000");
+  // Paola (14/12): la fugazzeta es rellena, otro tipo de pizza, y no entra en la 4x4. Solo simples y especiales.
+  await expect(page.locator("#c1 option")).toHaveCount(35);
+  for (const no of [/rellena/i, /fugazz/i, /4x4/i, /Pizza NaNu/]) await expect(page.locator("#c1 option").filter({ hasText: no })).toHaveCount(0);
   await page.locator("#c4Agr").click();
   await expect(page.locator("#cant")).toHaveText("Ver pedido (1)");
   await page.locator("#ver").click();
