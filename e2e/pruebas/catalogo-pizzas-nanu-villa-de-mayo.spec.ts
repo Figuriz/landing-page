@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// Ejemplo para Pizzas NaNu de Villa de Mayo (/demos/pizzas-nanu-villa-de-mayo): la carta de las placas de Narella,
+// Ejemplo para Pizza Nanu de Villa de Mayo (/demos/pizzas-nanu-villa-de-mayo): la carta de las placas de Narella,
 // con las fotos de pizzas que mandó por WhatsApp, y arriba la elección Pizzas / Helados en un solo link (#helados abre los helados).
 // El pedido puede llevar pizzas y helados juntos y sale por WhatsApp al 11 6553-4476. Corre en celular, tablet y PC.
 
@@ -32,7 +32,7 @@ test("Arranca en Pizzas con toda la carta de las placas", async ({ page }) => {
 
 test("Las pizzas vistosas llevan foto y todas las fotos cargan", async ({ page }) => {
   await page.goto(URL);
-  for (const n of ["Pizza NaNu", "Pizza 4x4", "Peperoni", "Cochina", "Bacon", "Salchipapa", "Fugazzeta rellena completa", "Criolla simple", "Jamón crudo, rúcula y parmesano", "Docena de empanadas", "Jamón y morrón"]) {
+  for (const n of ["Pizza Nanu", "Pizza 4x4", "Peperoni", "Cochina", "Bacon", "Salchipapa", "Fugazzeta rellena completa", "Criolla simple", "Jamón crudo, rúcula y parmesano", "Docena de empanadas", "Jamón y morrón"]) {
     await expect(prod(page, n).locator("img.foto")).toHaveAttribute("alt", n);
   }
   const fotos = page.locator("img.foto, .grupo img, img.logo");
@@ -54,9 +54,12 @@ test("Tocar Helados muestra solo los helados, y #helados abre directo ahí", asy
   // Los 23 helados de las fotos de Narella, cada uno con su foto y su precio.
   await expect(page.locator("#lista .prod")).toHaveCount(23);
   await expect(page.locator("#lista .prod img.foto")).toHaveCount(23);
-  await expect(prod(page, "Conocrem dulce de leche").locator(".p")).toHaveText("$2.200");
+  await expect(prod(page, "Cucurucho dulce de leche").locator(".p")).toHaveText("$2.200");
+  // Nombres que pasó Narella el 16/12 para cada foto.
+  await expect(prod(page, "Paletón XXL americana")).toHaveCount(1);
+  await expect(prod(page, "Palibom menta")).toHaveCount(1);
   await expect(prod(page, "Torta Queen frutilla americana").locator(".p")).toHaveText("$20.000");
-  await expect(prod(page, "Pura Fruta").locator(".p")).toHaveText("$400");
+  await expect(prod(page, "Pura Fruta uva").locator(".p")).toHaveText("$400");
   for (const foto of await page.locator("#lista img.foto").all()) {
     await foto.scrollIntoViewIfNeeded();
     expect(await foto.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
@@ -99,7 +102,7 @@ test("Arma un pedido con pizza y helado y lo manda al WhatsApp de la pizzería",
 
   const texto = await textoWhatsApp(page);
   expect(texto).toContain("*PEDIDO DE PRUEBA*");
-  expect(texto).toContain("*Pedido para Pizzas NaNu*");
+  expect(texto).toContain("*Pedido para Pizza Nanu*");
   expect(texto).toContain("• 2 × Cochina: $46.000");
   expect(texto).toContain("• 1 × Fugazzeta rellena, media: $17.000");
   expect(texto).toContain(`• 1 × ${nombreHelado}:`);
@@ -130,7 +133,7 @@ test("El buscador encuentra por gusto y el pedido sigue al recargar", async ({ p
   await page.locator("#buscar").fill("roquefort");
   await expect(page.locator(".prod")).toHaveCount(4);
   await page.locator("#buscar").fill("");
-  await prod(page, "Pizza NaNu").getByRole("button", { name: "Agregar" }).click();
+  await prod(page, "Pizza Nanu").getByRole("button", { name: "Agregar" }).click();
   await page.reload();
   await expect(page.locator("#cant")).toHaveText("Ver pedido (1)");
 });
