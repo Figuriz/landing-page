@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
-<title>Pizzas NaNu Villa de Mayo · Pedidos (ejemplo)</title>
-<meta name="description" content="Ejemplo de catálogo de pedidos por WhatsApp para Pizzas NaNu, de Villa de Mayo: pizzas, empanadas y helados.">
+<title>Pizza Nanu Villa de Mayo · Pedidos (ejemplo)</title>
+<meta name="description" content="Ejemplo de catálogo de pedidos por WhatsApp para Pizza Nanu, de Villa de Mayo: pizzas, empanadas y helados.">
 <style>
 :root{--marca:#c2185b;--marca2:#8e0f42;--am:#ffc928;--am-suave:#fde4ee;--fondo:#f8f6ef;--carta:#fff;--tinta:#17130f;--gris:#5f5a50;--linea:#e4dfd0;--ok:#1f8a4c;--rojo:#b3261e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -99,11 +99,11 @@ summary{cursor:pointer;color:var(--marca);font-weight:650;padding:6px 0}
 </style>
 </head>
 <body>
-<div class="muestra">Ejemplo armado por Figuriz con la carta de Pizzas NaNu</div>
+<div class="muestra">Ejemplo armado por Figuriz con la carta de Pizza Nanu</div>
 <header class="top"><div class="ancho">
   <div class="marca">
-    <img class="logo" src="/demos/pizzas-nanu-villa-de-mayo/logo.webp" width="64" height="64" alt="Logo de Pizzas NaNu">
-    <div><h1>Pizzas NaNu</h1><p>Pizzería y helados · Amenábar 5258, Villa de Mayo</p></div>
+    <img class="logo" src="/demos/pizzas-nanu-villa-de-mayo/logo.webp" width="64" height="64" alt="Logo de Pizza Nanu">
+    <div><h1>Pizza Nanu</h1><p>Pizzería y helados · Amenábar 5258, Villa de Mayo</p></div>
   </div>
   <ul class="datos">
     <li><b>Delivery</b> de $2.000 a $4.000 según la distancia, o <b>retiro</b> frente a la plaza Martín Figueroa</li>
@@ -118,7 +118,7 @@ summary{cursor:pointer;color:var(--marca);font-weight:650;padding:6px 0}
 
 <main class="ancho" id="lista"></main>
 
-<p class="pie ancho">Este es un ejemplo armado con la carta de Pizzas NaNu. Los precios y las fotos se cambian cuando quieras desde el celular.<br>Hecho por <a href="https://figuriz.com" target="_blank" rel="noopener">Figuriz</a></p>
+<p class="pie ancho">Este es un ejemplo armado con la carta de Pizza Nanu. Los precios y las fotos se cambian cuando quieras desde el celular.<br>Hecho por <a href="https://figuriz.com" target="_blank" rel="noopener">Figuriz</a></p>
 
 <div class="carrito"><button id="ver" type="button" disabled><span id="cant">Tocá Agregar para armar tu pedido</span><span id="total"></span></button></div>
 
@@ -158,7 +158,7 @@ summary{cursor:pointer;color:var(--marca);font-weight:650;padding:6px 0}
 </div>
 
 <script>
-// Ejemplo para Pizzas NaNu de Villa de Mayo (Narella, hija de Paola de Pizzas NaNu Quequén).
+// Ejemplo para Pizza Nanu de Villa de Mayo (Narella, hija de Paola de Pizza Nanu Quequén).
 // Carta y precios de las 13 placas que mandó el 15/12/2026; fotos de pizzas: las que mandó por WhatsApp (foto-pizza-NN) y, donde no hay, recortadas de las placas.
 // Arriba el cliente elige Pizzas o Helados (decisión de Santiago: un solo link). #helados abre directo los helados.
 // Los pedidos van al WhatsApp de los flyers, 11 6553-4476. Envío (16:02): $2.000 alrededores, $3.000 a 5 min, $4.000 más lejos; va como texto porque el panel no tiene zonas.
@@ -168,7 +168,7 @@ const FOTOS='/demos/pizzas-nanu-villa-de-mayo/fotos/';
 const GRUPOS=[
  {id:'pizzas',titulo:'Pizzas',sub:'Pizzas, fugazzeta y empanadas',foto:'foto-pizza-10',buscar:'Buscar: napolitana, roquefort, cochina',cats:[
   ['Las de la casa','Las que más salen.',[
-   ['Pizza NaNu',25000,'La pizza de la casa','foto-pizza-10'],
+   ['Pizza Nanu',25000,'La pizza de la casa','foto-pizza-10'],
    ['Pizza 4x4',21000,'Elegís 4 gustos: escribilos en Aclaraciones','foto-pizza-06'],
    ['Peperoni',18000,'Clásica, sabrosa y siempre la elegida','pizza-peperoni'],
    ['Cochina',23000,'Salsa, muzzarella, papas fritas y huevo frito','pizza-cochina'],
@@ -268,7 +268,7 @@ function armar(){
   $('lineas').innerHTML=ls.map(l=>`<div class="linea"><span>${l.q} × ${esc(l.it.n)}</span><span>${peso(l.sub)}</span></div>`).join('');
   $('tot2').textContent=peso(tot)+(envio?' + envío':'');
   const nom=$('nom').value.trim(),dir=$('dir').value.trim(),nota=$('nota').value.trim();
-  let t='*PEDIDO DE PRUEBA* (ejemplo del catálogo)\n\n*Pedido para Pizzas NaNu*\n';
+  let t='*PEDIDO DE PRUEBA* (ejemplo del catálogo)\n\n*Pedido para Pizza Nanu*\n';
   t+=ls.map(l=>`• ${l.q} × ${l.it.n}: ${peso(l.sub)}`).join('\n');
   t+=`\n*Total: ${peso(tot)}*${envio?' (+ envío)':''}\n\n`;
   t+=`Nombre: ${nom||'…'}\n`;
