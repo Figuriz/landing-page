@@ -51,13 +51,15 @@ test("Tocar Helados muestra solo los helados, y #helados abre directo ahí", asy
   await expect(page.getByRole("button", { name: /Helados/ }).first()).toHaveAttribute("aria-pressed", "true");
   await expect(page).toHaveURL(/#helados$/);
   await expect(prod(page, "Muzzarella")).toHaveCount(0);
-  // Los 23 helados de las fotos de Narella, cada uno con su foto y su precio.
-  await expect(page.locator("#lista .prod")).toHaveCount(23);
-  await expect(page.locator("#lista .prod img.foto")).toHaveCount(23);
+  // Los 24 helados de las fotos de Narella, cada uno con su foto y su precio.
+  await expect(page.locator("#lista .prod")).toHaveCount(24);
+  await expect(page.locator("#lista .prod img.foto")).toHaveCount(24);
   await expect(prod(page, "Cucurucho dulce de leche").locator(".p")).toHaveText("$2.200");
   // Nombres que pasó Narella el 16/12 para cada foto.
   await expect(prod(page, "Paletón XXL americana")).toHaveCount(1);
   await expect(prod(page, "Palibom menta")).toHaveCount(1);
+  await expect(prod(page, "Palicrem frutilla").locator(".p")).toHaveText("$600");
+  await expect(prod(page, "Vasito de dulce de leche").locator(".p")).toHaveText("$2.000");
   await expect(prod(page, "Torta Queen frutilla americana").locator(".p")).toHaveText("$20.000");
   await expect(prod(page, "Pura Fruta uva").locator(".p")).toHaveText("$400");
   for (const foto of await page.locator("#lista img.foto").all()) {
