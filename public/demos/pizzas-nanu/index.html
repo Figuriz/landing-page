@@ -8,7 +8,8 @@
 <title>Pizzas NaNu · Pedidos (ejemplo)</title>
 <meta name="description" content="Ejemplo de catálogo de pedidos por WhatsApp para Pizzas NaNu, de Quequén.">
 <style>
-:root{--verde:#c2185b;--verde2:#8e0f42;--am:#ffc928;--am-suave:#fde4ee;--fondo:#f8f6ef;--carta:#fff;--tinta:#17130f;--gris:#5f5a50;--linea:#e4dfd0;--ok:#1f8a4c;--rojo:#b3261e}
+/* 14/12, Santiago: el rosa de la marca era muy fuerte en textos y botones; todo va en negro y el rosa queda solo en el logo y la línea de arriba. */
+:root{--rosa:#c2185b;--verde:#17130f;--verde2:#000;--am:#ffc928;--am-suave:#efebe0;--fondo:#f8f6ef;--carta:#fff;--tinta:#17130f;--gris:#5f5a50;--linea:#e4dfd0;--ok:#1f8a4c;--rojo:#b3261e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--fondo);color:var(--tinta);font-size:16px;line-height:1.35;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -16,7 +17,7 @@ body.fijo{overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
 .ancho{max-width:1040px;margin:0 auto}
 .muestra{background:var(--am);color:#2b2200;font-size:13px;font-weight:600;text-align:center;padding:7px 14px}
-.top{background:#fff;border-bottom:4px solid var(--verde);padding:16px 16px 14px}
+.top{background:#fff;border-bottom:4px solid var(--rosa);padding:16px 16px 14px}
 .marca{display:flex;align-items:center;gap:14px}
 .ini{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#17130f;color:var(--am);line-height:1;border:3px solid var(--verde)}.ini span{font-weight:900;font-size:17px;color:#ff4f9a;letter-spacing:.3px}.ini small{font-size:10px;font-weight:800;letter-spacing:1px}@media (min-width:700px){.ini span{font-size:20px}.ini small{font-size:12px}}
 .logo{width:64px;height:64px;border-radius:50%;flex:none;border:1px solid var(--linea);background:#fff;object-fit:cover}

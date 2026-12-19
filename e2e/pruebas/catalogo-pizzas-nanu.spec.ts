@@ -117,3 +117,11 @@ test("Muestra el logo de Pizzas NaNu que mandó Paola", async ({ page }) => {
   await expect(logo).toBeVisible();
   expect(await logo.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
 });
+
+test("Los textos y el botón del pedido van en negro, no en rosa", async ({ page }) => {
+  // Santiago (14/12): el rosa de la marca era muy fuerte; solo queda en el logo y la línea de arriba.
+  await prod(page, "Muzzarella").getByRole("button", { name: "Agregar" }).click();
+  await expect(page.locator("#ver")).toHaveCSS("background-color", "rgb(23, 19, 15)");
+  await page.locator("#ver").click();
+  await expect(page.locator("#hoja summary")).toHaveCSS("color", "rgb(23, 19, 15)");
+});
