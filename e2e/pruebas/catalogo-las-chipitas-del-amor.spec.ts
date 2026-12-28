@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 // Ejemplo para Gaby Gómez (/demos/las-chipitas-del-amor): chipá casera, calle 81 nº 273 de Necochea.
-// Los precios los pasó ella: $8.000 la tradicional y $9.000 las especiales, por 1/4 kilo.
+// Los precios los pasó ella: $7.000 la tradicional y $9.000 las especiales, por 1/4 kilo.
 // También las vende frizadas, listas para hornear.
 // Corre en celular, tablet y PC.
 
@@ -16,7 +16,7 @@ test.beforeEach(async ({ page }) => {
 test("Muestra la tradicional y las tres especiales con sus precios", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Las Chipitas del Amor");
   await expect(page.locator(".prod")).toHaveCount(4);
-  await expect(producto(page, "Chipá tradicional").locator(".p")).toHaveText("$8.000 el 1/4 kilo");
+  await expect(producto(page, "Chipá tradicional").locator(".p")).toHaveText("$7.000 el 1/4 kilo");
   for (const sabor of ["jamón", "ciboulette", "roquefort"]) {
     await expect(producto(page, `Chipá de ${sabor}`).locator(".p")).toHaveText("$9.000 el 1/4 kilo");
   }
@@ -43,7 +43,7 @@ test("Arma un pedido por cuartos de kilo y le llega a su WhatsApp", async ({ pag
   await expect(especial.locator(".cantidad b")).toHaveText("1/2 kg");
 
   await page.locator("#ver").click();
-  await expect(page.locator("#tot2")).toHaveText("$26.000");
+  await expect(page.locator("#tot2")).toHaveText("$25.000");
   await expect(page.locator("#falta")).toHaveText("Falta tu nombre y apellido.");
   await expect(page.locator("#enviar")).toHaveClass(/off/);
   await page.locator('input[name="coc"][value="Frizadas para hornear"]').check();
@@ -54,9 +54,9 @@ test("Arma un pedido por cuartos de kilo y le llega a su WhatsApp", async ({ pag
   expect(href.startsWith("https://wa.me/5492236040119?text=")).toBe(true);
   const texto = decodeURIComponent(href.split("?text=")[1]);
   expect(texto).toContain("*PEDIDO DE PRUEBA*");
-  expect(texto).toContain("• 1/4 kg × Chipá tradicional: $8.000");
+  expect(texto).toContain("• 1/4 kg × Chipá tradicional: $7.000");
   expect(texto).toContain("• 1/2 kg × Chipá de jamón: $18.000");
-  expect(texto).toContain("*Total: $26.000*");
+  expect(texto).toContain("*Total: $25.000*");
   expect(texto).toContain("Cómo: frizadas para hornear");
   expect(texto).toContain("Para: Jueves 31/12");
   expect(texto).toContain("Entrega: lo paso a buscar (calle 81 nº 273)");
@@ -68,7 +68,7 @@ test("Con envío pide la dirección", async ({ page }) => {
   await expect(page.locator("#dirBox")).toBeHidden();
   await page.locator('input[name="ent"][value="Envío"]').check();
   await page.locator("#nom").fill("Pablo Ruiz");
-  await expect(page.locator("#dirBox")).toContainText("La moto la pagás vos");
+  await expect(page.locator("#dirBox")).toContainText("La moto la pagás vos: ronda los $4.000 según la zona");
   await expect(page.locator("#falta")).toHaveText("Falta la dirección.");
   await page.locator("#dir").fill("Calle 60 nº 1234");
   await expect(page.locator("#falta")).toHaveText("");
@@ -82,7 +82,7 @@ test("Más de un kilo se lee bien y se puede volver a cero", async ({ page }) =>
   await tradicional.getByRole("button", { name: "Agregar" }).click();
   for (let i = 0; i < 4; i++) await tradicional.getByRole("button", { name: "Sumar 1/4 kilo" }).click();
   await expect(tradicional.locator(".cantidad b")).toHaveText("1 y 1/4 kg");
-  await expect(page.locator("#total")).toHaveText("$40.000");
+  await expect(page.locator("#total")).toHaveText("$35.000");
   for (let i = 0; i < 5; i++) await tradicional.getByRole("button", { name: "Quitar 1/4 kilo" }).click();
   await expect(tradicional.getByRole("button", { name: "Agregar" })).toBeVisible();
   await expect(page.locator("#ver")).toBeDisabled();
