@@ -115,12 +115,12 @@ summary{cursor:pointer;color:var(--verde);font-weight:650;padding:6px 0}
       <span class="t">¿Cómo lo recibís?</span>
       <div class="op">
         <label><input type="radio" name="ent" value="Retiro" checked> Lo paso a buscar</label>
-        <label><input type="radio" name="ent" value="Envío"> Envío a domicilio</label>
+        <label><input type="radio" name="ent" value="Envío"> Envío en moto</label>
       </div>
       <div id="dirBox" hidden>
         <label class="t" for="dir" id="dirT">Dirección</label>
         <input class="campo" id="dir" autocomplete="street-address" placeholder="Calle y número">
-        <p class="aviso">El costo del envío te lo confirman por WhatsApp.</p>
+        <p class="aviso">La moto la pagás vos: ronda los $4.000 según la zona.</p>
       </div>
       <label class="t" for="cuando">¿Para cuándo lo querés?</label>
       <select class="campo" id="cuando"></select>
@@ -142,23 +142,19 @@ summary{cursor:pointer;color:var(--verde);font-weight:650;padding:6px 0}
 </div>
 
 <script>
-// Ejemplo para Gaby Gómez (chipá casera, calle 81 nº 273, Necochea), armado el 26/12/2026 con las fotos,
-// los sabores y los precios que tiene en su WhatsApp Business y los que pasó por chat: $8.000 la tradicional y $9.000 las especiales.
-// El precio es por 1/4 kilo y también las vende frizadas, listas para hornear (lo dijo por chat el 26/12/2026).
-// Cada producto: [nombre, detalle, precio del 1/4 kilo, foto en /demos/las-chipitas-del-amor/fotos/, 'u' si va por unidad].
-// Precio 0 = a confirmar: los panes los nombró por chat pero todavía no pasó el precio.
+// Ejemplo para Las Chipitas del Amor (Gaby Gómez, calle 81 nº 273, Necochea), con las fotos de su WhatsApp Business.
+// Las cuatro chipás con las que quiere arrancar las dijo en un audio el 27/12/2026. El precio es por 1/4 kilo:
+// $7.000 la tradicional y $9.000 las especiales. Frizadas salen lo mismo. Las tartas se suman más adelante.
+// Cada producto: [nombre, detalle, precio del 1/4 kilo, foto en /demos/las-chipitas-del-amor/fotos/].
 const WA='5492236040119';
 const FOTOS='/demos/las-chipitas-del-amor/fotos/';
 const DATA=[
  ['Tradicional','Suavecita por dentro, dorada por fuera',[
-  ['Chipá tradicional','Con quesos, manteca, leche y huevo caseros',8000,'tradicional']]],
- ['Rellenas','Las especiales, para la picada o para agasajar a la familia',[
-  ['Rellena de mozzarella y jamón','',9000,'mozzarella-jamon'],
-  ['Rellena de roquefort','',9000,'roquefort'],
-  ['Rellena de bondiola','',9000,''],
-  ['Rellena de panceta y cheddar','',9000,'']]],
- ['Panes de chipá','Tipo pan árabe',[
-  ['Pan de chipá','Frizado, para tener en el freezer',0,'','u']]]
+  ['Chipá tradicional','Con variedad de quesos',7000,'tradicional']]],
+ ['Especiales','Para la picada o para agasajar a la familia',[
+  ['Chipá de jamón','',9000,''],
+  ['Chipá de ciboulette','',9000,''],
+  ['Chipá de roquefort','',9000,'roquefort']]]
 ];
 // Para cuándo: lo antes posible o un día de los próximos 10.
 (function(){const sel=document.getElementById('cuando');const dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
@@ -172,24 +168,23 @@ const peso=(n)=>'$'+Math.round(n).toLocaleString('es-AR');
 const esc=(s)=>String(s).replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sinAc=(s)=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const slug=(s)=>sinAc(s).replace(/[^a-z0-9]+/g,'-');
-const items={};DATA.forEach(([cat,sub,ps])=>ps.forEach(([n,d,p,f,u])=>{items[slug(n)]={n,d,p,cat,f,uni:u==='u'}}));
-// cant guarda cuartos de kilo (1 = 1/4 kg, 2 = 1/2 kg, 4 = 1 kg) o unidades en los panes.
+const items={};DATA.forEach(([cat,sub,ps])=>ps.forEach(([n,d,p,f])=>{items[slug(n)]={n,d,p,cat,f}}));
+// cant guarda cuartos de kilo (1 = 1/4 kg, 2 = 1/2 kg, 4 = 1 kg).
 let cant={};
 try{const g=JSON.parse(localStorage.getItem('las-chipitas-del-amor-pedido')||'{}');for(const k in g)if(items[k]&&Number.isInteger(g[k])&&g[k]>0&&g[k]<200)cant[k]=g[k]}catch(e){}
 const guardar=()=>{try{localStorage.setItem('las-chipitas-del-amor-pedido',JSON.stringify(cant))}catch(e){}};
-const cuanto=(it,q)=>{if(it.uni)return String(q);const e=Math.floor(q/4),f=['','1/4','1/2','3/4'][q%4];return [e||'',f].filter(Boolean).join(' y ')+' kg'};
+const cuanto=(q)=>{const e=Math.floor(q/4),f=['','1/4','1/2','3/4'][q%4];return [e||'',f].filter(Boolean).join(' y ')+' kg'};
 const sub=(it,q)=>it.p*q;
-const plata=(l)=>l.it.p?peso(l.sub):'a confirmar';
 
 
-function boton(k){const q=cant[k]||0,it=items[k],paso=it.uni?'uno':'1/4 kilo';
-  return q?`<div class="cantidad"><button type="button" data-k="${k}" data-d="-1" aria-label="Quitar ${paso}">−</button><b>${cuanto(it,q)}</b><button type="button" data-k="${k}" data-d="1" aria-label="Sumar ${paso}">+</button></div>`
+function boton(k){const q=cant[k]||0;
+  return q?`<div class="cantidad"><button type="button" data-k="${k}" data-d="-1" aria-label="Quitar 1/4 kilo">−</button><b>${cuanto(q)}</b><button type="button" data-k="${k}" data-d="1" aria-label="Sumar 1/4 kilo">+</button></div>`
           :`<button class="agr" type="button" data-k="${k}" data-d="1">Agregar</button>`}
 function render(){
   let html='';
   DATA.forEach(([cat,subt,ps])=>{
-    html+=`<section id="${slug(cat)}"><h2>${esc(cat)}</h2>${subt?`<p class="sub">${esc(subt)}</p>`:''}<div class="grilla">`+ps.map(([n,d,p,f,u])=>{const k=slug(n);
-      return `<div class="prod${f?' con-foto':''}">${f?`<img class="foto" src="${FOTOS}${f}.webp" alt="${esc(n)}" width="84" height="84" loading="lazy" decoding="async">`:''}<div class="i"><div class="n">${esc(n)}</div>${d?`<div class="d">${esc(d)}</div>`:''}<div class="p">${p?peso(p):'Precio a confirmar'}${u==='u'?'':' <small class="k">el 1/4 kilo</small>'}</div></div><div data-b="${k}">${boton(k)}</div></div>`}).join('')+'</div></section>';
+    html+=`<section id="${slug(cat)}"><h2>${esc(cat)}</h2>${subt?`<p class="sub">${esc(subt)}</p>`:''}<div class="grilla">`+ps.map(([n,d,p,f])=>{const k=slug(n);
+      return `<div class="prod${f?' con-foto':''}">${f?`<img class="foto" src="${FOTOS}${f}.webp" alt="${esc(n)}" width="84" height="84" loading="lazy" decoding="async">`:''}<div class="i"><div class="n">${esc(n)}</div>${d?`<div class="d">${esc(d)}</div>`:''}<div class="p">${peso(p)} <small class="k">el 1/4 kilo</small></div></div><div data-b="${k}">${boton(k)}</div></div>`}).join('')+'</div></section>';
   });
   $('lista').innerHTML=html;
 }
@@ -207,16 +202,16 @@ function armar(){
   const ls=lineas(),tot=ls.reduce((a,l)=>a+l.sub,0);
   const ent=val('ent'),envio=ent==='Envío';
   $('dirBox').hidden=!envio;
-  $('lineas').innerHTML=ls.map(l=>`<div class="linea"><span>${cuanto(l.it,l.q)} × ${esc(l.it.n)}</span><span>${plata(l)}</span></div>`).join('');
+  $('lineas').innerHTML=ls.map(l=>`<div class="linea"><span>${cuanto(l.q)} × ${esc(l.it.n)}</span><span>${peso(l.sub)}</span></div>`).join('');
   $('tot2').textContent=peso(tot);
   const nom=$('nom').value.trim(),dir=$('dir').value.trim(),nota=$('nota').value.trim();
   let t='*PEDIDO DE PRUEBA* (ejemplo del catálogo)\n\n*Pedido para Las Chipitas del Amor*\n';
-  t+=ls.map(l=>`• ${cuanto(l.it,l.q)} × ${l.it.n}: ${plata(l)}`).join('\n');
+  t+=ls.map(l=>`• ${cuanto(l.q)} × ${l.it.n}: ${peso(l.sub)}`).join('\n');
   t+=`\n*Total: ${peso(tot)}*\n\n`;
   t+=`Cómo: ${val('coc').toLowerCase()}\n`;
   t+=`Para: ${$('cuando').value}\n`;
   t+=`Nombre: ${nom||'…'}\n`;
-  t+=envio?`Entrega: envío a domicilio\nDirección: ${dir||'…'}\n`:`Entrega: lo paso a buscar (calle 81 nº 273)\n`;
+  t+=envio?`Entrega: envío en moto (a cargo del cliente)\nDirección: ${dir||'…'}\n`:`Entrega: lo paso a buscar (calle 81 nº 273)\n`;
   t+=`Pago: ${val('pago')}`;
   if(nota)t+=`\nAclaraciones: ${nota}`;
   $('vista').textContent=t;
